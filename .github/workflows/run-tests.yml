@@ -1,7 +1,7 @@
 name: Run tests
 
 # триггер
-on: [ push, workflow_dispatch ]
+on: [push, workflow_dispatch]
 
 # права на запись нужны, чтобы пушить отчёт в ветку gh-pages
 permissions:
@@ -9,8 +9,20 @@ permissions:
 
 jobs: # аналог этапов
   run-tests:
-    name: Set up services (review apps) and run tests
+    name: API tests (${{ matrix.suite }})
     runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: regular
+            image: nobugsme/nbank:with_database_with_fix
+            tests: '**/api/**/*Test.java,!**/TransferWithFraudCheckTest.java'
+          - suite: fraud-check
+            image: nobugsme/nbank:with_fraud_check_with_transfer_fix
+            tests: 'TransferWithFraudCheckTest'
+
     steps: # шаги конкретной job
       - name: Checkout repository # копируем файлы репозитория внутрь CI агента
         uses: actions/checkout@v4
@@ -31,6 +43,8 @@ jobs: # аналог этапов
 
       - name: Set up services
         working-directory: infra/docker_compose
+        env:
+          NBANK_IMAGE: ${{ matrix.image }}
         run: bash restart_docker.sh
 
       - name: Wait for services
@@ -57,11 +71,11 @@ jobs: # аналог этапов
         run: |
           wget -q https://github.com/viclovsky/swagger-coverage/releases/download/1.5.0/swagger-coverage-1.5.0.zip
           unzip -q swagger-coverage-1.5.0.zip -d swagger-coverage
-          chmod +x $(find swagger-coverage -path '*bin/swagger-coverage-commandline')
+          find swagger-coverage -type f -path '*/bin/swagger-coverage-commandline' -exec chmod +x {} +
 
       - name: Run tests
         # -Papi: только API-тесты (в docker-compose пока нет frontend для UI-тестов)
-        run: ./mvnw clean test
+        run: ./mvnw clean test -q -Papi "-Dtest=${{ matrix.tests }}"
         env:
           APIBASEURL: http://localhost:4111
           UIBASEURL: http://frontend
@@ -71,6 +85,11 @@ jobs: # аналог этапов
         if: always()
         continue-on-error: true
         run: |
-          OUT=$(find . -type d -name swagger-coverage-output -not -path "./swagger-coverage/*" | head -1)
+          OUT=$(find . -type d -name swagger-coverage-output -not -path './swagger-coverage/*' -print -quit)
           if [ -z "$OUT" ]; then
-            echo "::warning::Папка swagger-coverage-output не найдена: тесты не записали данные о
+            echo "::warning::Папка swagger-coverage-output не найдена"
+            exit 0
+          fi
+
+          CLI=$(find swagger-coverage -type f -path '*/bin/swagger-coverage-commandline' -print -quit)
+          "$CLI" -s http://localhost:4111/v3/api-docs -i "$OUT"
