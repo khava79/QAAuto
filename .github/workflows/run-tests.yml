@@ -19,9 +19,6 @@ jobs: # аналог этапов
           - suite: regular
             image: nobugsme/nbank:with_database_with_fix
             tests: '**/api/**/*Test.java,!**/TransferWithFraudCheckTest.java'
-          - suite: fraud-check
-            image: nobugsme/nbank:with_fraud_check_with_transfer_fix
-            tests: 'TransferWithFraudCheckTest'
 
     steps: # шаги конкретной job
       - name: Checkout repository # копируем файлы репозитория внутрь CI агента

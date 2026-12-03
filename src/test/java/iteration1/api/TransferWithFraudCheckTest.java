@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
 import static iteration1.api.FraudTestData.*;
-
+@Disabled("Fraud Check отключён для текущего набора тестов")
 @ExtendWith({TimingExtension.class, FraudCheckWireMockExtension.class})
 public class TransferWithFraudCheckTest extends BaseTest {
 

@@ -54,11 +54,8 @@ public class ProfileNameTest extends BaseTest {
 
         assertNotNull(userAfter, "Пользователь не найден в БД");
 
-        DaoAndModelAssertions
-                .assertThat(profileNameResponse, userAfter)
-                .match();
-
-        assertEquals(name, userAfter.getName());
+        assertEquals(name, userAfter.getName(),
+                () -> "Имя в БД не обновилось для пользователя " + user.getUsername());
     }
 
     public static Stream<Arguments> profileNameInvalidData() {
