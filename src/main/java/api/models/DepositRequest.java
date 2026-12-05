@@ -11,11 +11,10 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder
 public class DepositRequest extends BaseModel {
+
     @JsonProperty("id")
     private long accountId;
 
     @JsonProperty("balance")
     private double amount;
-
-    private String description;
 }

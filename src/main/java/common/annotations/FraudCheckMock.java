@@ -41,7 +41,7 @@ public @interface FraudCheckMock {
     /**
      * The WireMock port to use
      */
-    int port() default 8080;
+    int port() default 8089;
 
     /**
      * The endpoint path to mock
