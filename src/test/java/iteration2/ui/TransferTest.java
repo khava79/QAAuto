@@ -80,12 +80,20 @@ public class TransferTest extends BaseUITest {
 
     static Stream<Arguments> invalidTransferAmounts() {
         return Stream.of(
-                Arguments.of(0.0, BankAlert.INVALID_TRANSFER.getMessage()),
-                Arguments.of(-INITIAL_BALANCE, BankAlert.INVALID_TRANSFER.getMessage()),
-                Arguments.of(10000.01, BankAlert.TRANSFER_AMOUNT_CANNOT_EXCEED_10000.getMessage())
+                Arguments.of(
+                        0.0,
+                        BankAlert.TRANSFER_AMOUNT_MUST_BE_AT_LEAST_0_01.getMessage()
+                ),
+                Arguments.of(
+                        -INITIAL_BALANCE,
+                        BankAlert.TRANSFER_AMOUNT_MUST_BE_AT_LEAST_0_01.getMessage()
+                ),
+                Arguments.of(
+                        10000.01,
+                        BankAlert.TRANSFER_AMOUNT_CANNOT_EXCEED_10000.getMessage()
+                )
         );
     }
-
 
     // TC-TRANS-04
     // Недостаточно средств

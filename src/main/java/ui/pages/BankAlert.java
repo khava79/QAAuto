@@ -18,7 +18,8 @@ public enum BankAlert {
     NO_USER_FOUND_WITH_THIS_ACCOUNT_NUMBER("❌ No user found with this account number."),
     TRANSFER_SUCCESSFULLY("✅ Successfully transferred $%s"),
     INVALID_TRANSFER_AMOUNT("❌ Please fill all fields and confirm."),
-    INVALID_TRANSFER("❌ Error: Invalid transfer: insufficient funds or invalid accounts");
+    INVALID_TRANSFER("❌ Error: Invalid transfer: insufficient funds or invalid accounts"),
+    TRANSFER_AMOUNT_MUST_BE_AT_LEAST_0_01("❌ Error: Transfer amount must be at least 0.01");
 
     private final String message;
 
