@@ -12,9 +12,9 @@ import io.restassured.filter.log.ResponseLoggingFilter;
 import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.List;
+import java.util.HashMap;
 
 
 public class RequestSpecs {
