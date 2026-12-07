@@ -12,7 +12,9 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import ui.pages.BankAlert;
 import ui.pages.UserDashboard;
+
 import java.util.stream.Stream;
+
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class TransferTest extends BaseUITest {
@@ -46,6 +48,7 @@ public class TransferTest extends BaseUITest {
         assertThat(actualSenderAccount.getBalance()).isZero();
         assertThat(actualReceiverAccount.getBalance()).isEqualTo(transferAmount);
     }
+
     static Stream<Arguments> validTransferAmounts() {
         return Stream.of(
                 Arguments.of(INITIAL_BALANCE),
@@ -145,7 +148,6 @@ public class TransferTest extends BaseUITest {
 
         assertThat(actualReceiverAccount.getBalance()).isZero();
     }
-
 
 
     private void depositMoneyToSenderAccount(double amount) {

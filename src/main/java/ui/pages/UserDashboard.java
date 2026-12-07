@@ -194,6 +194,7 @@ public class UserDashboard extends BasePage<UserDashboard> {
 
         return this;
     }
+
     private void openFormAndSelectAccount(SelenideElement menuItem, String accountNumber) {
         for (int attempt = 1; attempt <= 3; attempt++) {
             menuItem.shouldBe(Condition.visible).click();

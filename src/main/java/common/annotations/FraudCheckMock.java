@@ -48,13 +48,19 @@ public @interface FraudCheckMock {
      */
     String endpoint() default "/fraud-check";
 
-    /** HTTP-статус ответа мока (для кейса "не-200") */
+    /**
+     * HTTP-статус ответа мока (для кейса "не-200")
+     */
     int httpStatus() default 200;
 
-    /** Задержка ответа в мс (для кейса timeout) */
+    /**
+     * Задержка ответа в мс (для кейса timeout)
+     */
     int delayMs() default 0;
 
-    /** Сетевой сбой вместо ответа (для кейса connection error) */
+    /**
+     * Сетевой сбой вместо ответа (для кейса connection error)
+     */
     MockFault fault() default MockFault.NONE;
 
 }

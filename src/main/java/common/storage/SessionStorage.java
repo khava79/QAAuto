@@ -22,21 +22,23 @@ public class SessionStorage {
 
     private final LinkedHashMap<CreateUserRequest, UserSteps> userStepsMap = new LinkedHashMap<>();
 
-    private SessionStorage() {}
+    private SessionStorage() {
+    }
 
-    public static void addUsers(List<CreateUserRequest>users) {
-        for (CreateUserRequest user: users) {
+    public static void addUsers(List<CreateUserRequest> users) {
+        for (CreateUserRequest user : users) {
             INSTANCE.get().userStepsMap.put(user, new UserSteps(user.getUsername(), user.getPassword()));
         }
     }
 
     /**
      * Возвращаем объект CreateUserRequest по его порядковому номеру в списке созданных пользователей.
+     *
      * @param number Порядковый номер, начиная с 1 (а не с 0).
      * @return Объект CreateUserRequest, соответствующий указанному порядковому номеру.
      */
     public static CreateUserRequest getUser(int number) {
-        return new ArrayList<>(INSTANCE.get().userStepsMap.keySet()).get(number-1);
+        return new ArrayList<>(INSTANCE.get().userStepsMap.keySet()).get(number - 1);
     }
 
     public static CreateUserRequest getUser() {
@@ -44,7 +46,7 @@ public class SessionStorage {
     }
 
     public static UserSteps getSteps(int number) {
-        return new ArrayList<>(INSTANCE.get().userStepsMap.values()).get(number-1);
+        return new ArrayList<>(INSTANCE.get().userStepsMap.values()).get(number - 1);
     }
 
     public static UserSteps getSteps() {

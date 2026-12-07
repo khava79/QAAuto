@@ -17,7 +17,9 @@ public record TransferScenario(
         double deposit,
         double amount) {
 
-    /** Два пользователя, два аккаунта, депозит на первом, сумма перевода меньше депозита */
+    /**
+     * Два пользователя, два аккаунта, депозит на первом, сумма перевода меньше депозита
+     */
     public static TransferScenario prepare() {
         CreateUserRequest user1 = AdminSteps.createUser();
         AccountSteps steps1 = new AccountSteps(user1.getUsername(), user1.getPassword());

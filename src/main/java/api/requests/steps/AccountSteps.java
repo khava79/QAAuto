@@ -20,7 +20,7 @@ public class AccountSteps {
     public CreateAccountResponse createAccount() {
         return StepLogger.log("User " + username + " creates account", () -> {
             return new ValidatedCrudRequester<CreateAccountResponse>(
-                                RequestSpecs.authAsUser(username, password),
+                    RequestSpecs.authAsUser(username, password),
                     ResponseSpecs.entityWasCreated(),
                     Endpoint.ACCOUNTS).post(null);
         });
@@ -34,7 +34,7 @@ public class AccountSteps {
                     .build();
 
             return new ValidatedCrudRequester<DepositResponse>(
-                                RequestSpecs.authAsUser(username, password),
+                    RequestSpecs.authAsUser(username, password),
                     ResponseSpecs.requestReturnsOK(),
                     Endpoint.DEPOSIT).post(depositRequest);
         });
@@ -50,7 +50,7 @@ public class AccountSteps {
                     .build();
 
             return new ValidatedCrudRequester<TransferResponse>(
-                                RequestSpecs.authAsUser(username, password),
+                    RequestSpecs.authAsUser(username, password),
                     ResponseSpecs.requestReturnsOK(),
                     Endpoint.TRANSFER_WITH_FRAUD_CHECK).post(transferRequest);
         });

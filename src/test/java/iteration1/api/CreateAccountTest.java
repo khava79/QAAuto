@@ -1,16 +1,16 @@
 package iteration1.api;
 
-import api.models.CreateUserRequest;
-import api.models.CreateAccountResponse;
 import api.dao.AccountDao;
 import api.dao.comparison.DaoAndModelAssertions;
-import api.requests.steps.DataBaseSteps;
-import org.junit.jupiter.api.Test;
+import api.models.CreateAccountResponse;
+import api.models.CreateUserRequest;
 import api.requests.skelethon.Endpoint;
 import api.requests.skelethon.requesters.ValidatedCrudRequester;
 import api.requests.steps.AdminSteps;
+import api.requests.steps.DataBaseSteps;
 import api.specs.RequestSpecs;
 import api.specs.ResponseSpecs;
+import org.junit.jupiter.api.Test;
 
 public class CreateAccountTest extends BaseTest {
 

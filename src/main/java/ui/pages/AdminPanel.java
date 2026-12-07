@@ -6,13 +6,14 @@ import com.codeborne.selenide.SelenideElement;
 import common.utils.RetryUtils;
 import lombok.Getter;
 import ui.elements.UserBage;
+
 import java.util.List;
 
 import static com.codeborne.selenide.Selenide.$;
 
 @Getter
 public class AdminPanel extends BasePage<AdminPanel> {
-    private SelenideElement adminPanelText =  $(Selectors.byText("Admin Panel"));
+    private SelenideElement adminPanelText = $(Selectors.byText("Admin Panel"));
     private SelenideElement addUserButton = $(Selectors.byText("Add User"));
 
     @Override

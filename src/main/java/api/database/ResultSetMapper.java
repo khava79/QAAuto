@@ -32,7 +32,9 @@ public final class ResultSetMapper {
 
             for (int i = 1; i <= meta.getColumnCount(); i++) {
                 Field field = findField(clazz, toCamelCase(meta.getColumnLabel(i)));
-                if (field == null) continue; // в DAO нет такого поля, пропускаем
+                if (field == null) {
+                    continue; // в DAO нет такого поля, пропускаем
+                }
 
                 field.setAccessible(true);
                 field.set(instance, convert(rs.getObject(i), field.getType()));
@@ -68,19 +70,33 @@ public final class ResultSetMapper {
 
     // приводим тип из БД к типу поля
     private static Object convert(Object value, Class<?> target) {
-        if (value == null) return null;
-        if (target.isInstance(value)) return value;
-
-        if (value instanceof Number n) {
-            if (target == Long.class || target == long.class) return n.longValue();
-            if (target == Integer.class || target == int.class) return n.intValue();
-            if (target == Double.class || target == double.class) return n.doubleValue();
-            if (target == BigDecimal.class) return new BigDecimal(n.toString());
+        if (value == null) {
+            return null;
         }
-        if (value instanceof Timestamp ts && target == java.time.LocalDateTime.class) {
+        if (target.isInstance(value)) {
+            return value;
+        }
+
+        if (!(value instanceof Number n)) {
+        } else {
+            if (target == Long.class || target == long.class) {
+                return n.longValue();
+            }
+            if (target == Integer.class || target == int.class) {
+                return n.intValue();
+            }
+            if (target == Double.class || target == double.class) {
+                return n.doubleValue();
+            }
+            if (target == BigDecimal.class) {
+                return new BigDecimal(n.toString());
+            }
+        }
+        if (!(value instanceof Timestamp ts) || target != java.time.LocalDateTime.class) {
+            throw new IllegalArgumentException(
+                    "Cannot convert " + value.getClass() + " to " + target);
+        } else {
             return ts.toLocalDateTime();
         }
-        throw new IllegalArgumentException(
-                "Cannot convert " + value.getClass() + " to " + target);
     }
 }

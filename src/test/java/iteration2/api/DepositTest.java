@@ -2,20 +2,20 @@ package iteration2.api;
 
 import api.dao.AccountDao;
 import api.dao.comparison.DaoAndModelAssertions;
-import api.requests.steps.DataBaseSteps;
 import api.generators.DepositRequestGenerator;
 import api.models.DepositRequest;
 import api.models.DepositResponse;
 import api.models.comparison.ModelAssertions;
+import api.requests.skelethon.Endpoint;
+import api.requests.skelethon.requesters.CrudRequester;
+import api.requests.steps.DataBaseSteps;
+import api.requests.steps.UserSteps;
+import api.specs.ResponseSpecs;
 import common.annotations.APIVersion;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
-import api.requests.skelethon.Endpoint;
-import api.requests.skelethon.requesters.CrudRequester;
-import api.requests.steps.UserSteps;
-import api.specs.ResponseSpecs;
 
 import java.util.stream.Stream;
 
