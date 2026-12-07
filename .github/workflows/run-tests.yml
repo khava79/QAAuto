@@ -3,16 +3,17 @@ name: CI pipeline
 on:
   push:
     paths:
-      - 'src/**'
+      - "src/**"
   pull_request:
     paths:
-      - 'src/**'
+      - "src/**"
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  run-tests:
+  run-api-tests:
     name: API tests (${{ matrix.suite }})
     runs-on: ubuntu-latest
 
@@ -22,7 +23,7 @@ jobs:
         include:
           - suite: regular
             image: nobugsme/nbank:with_database_with_fix
-            tests: '**/api/**/*Test.java,!**/TransferWithFraudCheckTest.java'
+            tests: "**/api/**/*Test.java,!**/TransferWithFraudCheckTest.java"
 
     steps:
       - name: Checkout repository
@@ -32,7 +33,7 @@ jobs:
         uses: actions/setup-java@v5
         with:
           distribution: corretto
-          java-version: '21'
+          java-version: "21"
 
       - name: Cache Maven repository
         uses: actions/cache@v4
@@ -42,24 +43,41 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-maven-
 
-      - name: Set up services
+      - name: Set up API services
         working-directory: infra/docker_compose
         env:
           NBANK_IMAGE: ${{ matrix.image }}
         run: bash restart_docker.sh
 
-      - name: Wait for services
+      - name: Wait for API services
         run: |
-          docker ps -a
+          postgres_ready=0
           for i in $(seq 1 30); do
-            if docker exec nbank-postgres pg_isready -U postgres; then break; fi
+            if docker exec nbank-postgres pg_isready -U postgres; then
+              postgres_ready=1
+              break
+            fi
             sleep 2
           done
+
+          if [ "$postgres_ready" -ne 1 ]; then
+            docker logs nbank-postgres
+            exit 1
+          fi
+
+          api_ready=0
           for i in $(seq 1 30); do
-            if curl -sf http://localhost:4111/v3/api-docs > /dev/null; then break; fi
+            if curl -sf http://localhost:4111/v3/api-docs > /dev/null; then
+              api_ready=1
+              break
+            fi
             sleep 2
           done
-          docker logs nbank-postgres --tail 30
+
+          if [ "$api_ready" -ne 1 ]; then
+            docker logs nbank-app
+            exit 1
+          fi
 
       - name: Debug database
         run: |
@@ -79,7 +97,7 @@ jobs:
         env:
           APIBASEURL: http://localhost:4111
           UIBASEURL: http://frontend
-          APIVERSION: /api/v1
+          APIVERSION: /api/v1/
 
       - name: Run Swagger coverage
         if: always()
@@ -94,9 +112,8 @@ jobs:
           CLI=$(find swagger-coverage -type f -path '*/bin/swagger-coverage-commandline' -print -quit)
           "$CLI" -s http://localhost:4111/v3/api-docs -i "$OUT"
 
-  build-and-push:
-    name: Build and push test image
-    needs: run-tests
+  run-ui-tests:
+    name: UI tests
     runs-on: ubuntu-latest
 
     steps:
@@ -107,7 +124,97 @@ jobs:
         uses: actions/setup-java@v5
         with:
           distribution: corretto
-          java-version: '21'
+          java-version: "21"
+
+      - name: Cache Maven repository
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            ${{ runner.os }}-maven-
+
+      - name: Pull and start UI services
+        working-directory: infra/docker_compose
+        run: |
+          docker compose -f docker-compose.lesson.yml pull postgres backend frontend nginx selenoid
+          docker compose -f docker-compose.lesson.yml up -d postgres backend frontend nginx selenoid
+
+      - name: Wait for UI services
+        run: |
+          compose="docker compose -f infra/docker_compose/docker-compose.lesson.yml"
+
+          postgres_ready=0
+          for i in $(seq 1 30); do
+            if $compose exec -T postgres pg_isready -U postgres; then
+              postgres_ready=1
+              break
+            fi
+            sleep 2
+          done
+
+          if [ "$postgres_ready" -ne 1 ]; then
+            $compose logs postgres
+            exit 1
+          fi
+
+          api_ready=0
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:4111/v3/api-docs > /dev/null; then
+              api_ready=1
+              break
+            fi
+            sleep 2
+          done
+
+          if [ "$api_ready" -ne 1 ]; then
+            $compose logs backend
+            exit 1
+          fi
+
+          selenoid_ready=0
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:4444/status > /dev/null; then
+              selenoid_ready=1
+              break
+            fi
+            sleep 2
+          done
+
+          if [ "$selenoid_ready" -ne 1 ]; then
+            $compose logs selenoid
+            exit 1
+          fi
+
+      - name: Run UI tests
+        run: ./mvnw -B test -Pui
+        env:
+          APIBASEURL: http://localhost:4111
+          UIBASEURL: http://nginx
+          SELENOID_URL: http://localhost:4444/wd/hub
+          APIVERSION: /api/v1/
+
+      - name: Stop UI services
+        if: always()
+        working-directory: infra/docker_compose
+        run: docker compose -f docker-compose.lesson.yml down --remove-orphans
+
+  build-and-push:
+    name: Build and push test image
+    needs:
+      - run-api-tests
+      - run-ui-tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: corretto
+          java-version: "21"
           cache: maven
 
       - name: Build with Maven and Checkstyle
