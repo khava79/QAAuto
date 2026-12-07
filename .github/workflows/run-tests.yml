@@ -186,6 +186,9 @@ jobs:
             exit 1
           fi
 
+      - name: Pull Chrome image for Selenoid
+        run: docker pull selenoid/vnc:chrome_91.0
+
       - name: Run UI tests
         run: ./mvnw -B test -Pui
         env:
