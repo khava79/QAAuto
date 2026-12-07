@@ -1,0 +1,92 @@
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: nbank
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - lesson_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - nbank-network
+
+  backend:
+    image: nobugsme/nbank:with_validation_fix
+    ports:
+      - "4111:4111"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/nbank
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4111/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - nbank-network
+
+  frontend:
+    image: nobugsme/nbank-ui:latest
+    expose:
+      - "80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - nbank-network
+
+  nginx:
+    image: nginx:latest
+    ports:
+      - "80:80"
+    volumes:
+      - ./config/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - backend
+      - frontend
+    networks:
+      - nbank-network
+
+  selenoid:
+    image: aerokube/selenoid:latest
+    environment:
+      DOCKER_API_VERSION: "1.40"
+    ports:
+      - "4444:4444"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./config/:/etc/selenoid/:ro
+    command: ["-container-network", "nbank-network"]
+    depends_on:
+      - frontend
+    networks:
+      - nbank-network
+
+  selenoid-ui:
+    image: aerokube/selenoid-ui:latest
+    ports:
+      - "6567:8080"
+    command: ["--selenoid-uri", "http://selenoid:4444"]
+    depends_on:
+      - selenoid
+    networks:
+      - nbank-network
+
+volumes:
+  lesson_postgres_data:
+
+networks:
+  nbank-network:
+    name: nbank-network

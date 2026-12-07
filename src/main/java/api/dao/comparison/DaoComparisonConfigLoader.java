@@ -10,19 +10,22 @@ public class DaoComparisonConfigLoader {
 
     public DaoComparisonConfigLoader(String configFile) {
         try (InputStream input = getClass().getClassLoader().getResourceAsStream(configFile)) {
-            if (input == null) {
+            if (input != null) {
+                Properties props = new Properties();
+                props.load(input);
+                for (String key : props.stringPropertyNames()) {
+                    String[] target = props.getProperty(key).split(":");
+                    if (target.length != 2) {
+                        continue;
+                    }
+
+                    String daoClassName = target[0].trim();
+                    List<String> fields = Arrays.asList(target[1].split(","));
+
+                    rules.put(key.trim(), new DaoComparisonRule(daoClassName, fields));
+                }
+            } else {
                 throw new IllegalArgumentException("Config file not found: " + configFile);
-            }
-            Properties props = new Properties();
-            props.load(input);
-            for (String key : props.stringPropertyNames()) {
-                String[] target = props.getProperty(key).split(":");
-                if (target.length != 2) continue;
-
-                String daoClassName = target[0].trim();
-                List<String> fields = Arrays.asList(target[1].split(","));
-
-                rules.put(key.trim(), new DaoComparisonRule(daoClassName, fields));
             }
         } catch (IOException e) {
             throw new RuntimeException("Failed to load DAO comparison config", e);
@@ -43,11 +46,11 @@ public class DaoComparisonConfigLoader {
 
             for (String pair : fieldPairs) {
                 String[] parts = pair.split("=");
-                if (parts.length == 2) {
-                    fieldMappings.put(parts[0].trim(), parts[1].trim());
-                } else {
+                if (parts.length != 2) {
                     // fallback: same field name if mapping not explicitly given
                     fieldMappings.put(pair.trim(), pair.trim());
+                } else {
+                    fieldMappings.put(parts[0].trim(), parts[1].trim());
                 }
             }
         }

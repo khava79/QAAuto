@@ -67,4 +67,11 @@ public class ResponseSpecs {
                         Matchers.equalTo(errorMessage))
                 .build();
     }
+
+    public static ResponseSpecification requestReturnsBadRequestWithMessage(String message) {
+        return defaultResponseBuilder()
+                .expectStatusCode(HttpStatus.SC_BAD_REQUEST)
+                .expectBody("message", Matchers.equalTo(message))
+                .build();
+    }
 }

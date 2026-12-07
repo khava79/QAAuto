@@ -1,17 +1,11 @@
 package api.requests.steps;
 
-import api.specs.RequestSpecs;
-import io.restassured.specification.RequestSpecification;
-import api.models.CreateAccountResponse;
-import api.models.DepositRequest;
-import api.models.DepositResponse;
-import api.models.ProfileNameRequest;
-import api.models.ProfileNameResponse;
-import api.models.TransferRequest;
-import api.models.TransferResponse;
+import api.models.*;
 import api.requests.skelethon.Endpoint;
 import api.requests.skelethon.requesters.ValidatedCrudRequester;
+import api.specs.RequestSpecs;
 import api.specs.ResponseSpecs;
+import io.restassured.specification.RequestSpecification;
 
 import java.util.List;
 

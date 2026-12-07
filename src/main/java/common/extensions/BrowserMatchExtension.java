@@ -1,11 +1,11 @@
 package common.extensions;
 
+import com.codeborne.selenide.Configuration;
 import common.annotations.Browsers;
 import org.junit.jupiter.api.extension.ConditionEvaluationResult;
 import org.junit.jupiter.api.extension.ExecutionCondition;
 import org.junit.jupiter.api.extension.ExtensionContext;
 
-import com.codeborne.selenide.Configuration;
 import java.util.Arrays;
 
 public class BrowserMatchExtension implements ExecutionCondition {

@@ -6,6 +6,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import ui.pages.BankAlert;
 import ui.pages.UserDashboard;
+
 import java.util.stream.Stream;
 
 public class ProfileNameTest extends BaseUITest {
@@ -41,7 +42,6 @@ public class ProfileNameTest extends BaseUITest {
                 BankAlert.INVALID_PROFILE_NAME.getMessage());
 
     }
-
 
 
     @Test

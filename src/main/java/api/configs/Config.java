@@ -1,8 +1,8 @@
 package api.configs;
 
+import java.util.Properties;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.Properties;
 
 public class Config {
     private static final Config INSTANCE = new Config();
@@ -20,6 +20,15 @@ public class Config {
     }
 
     public static String getProperty(String key) {
-        return INSTANCE.properties.getProperty(key);
+        String override = switch (key) {
+            case "apiBaseUrl" -> System.getenv("APIBASEURL");
+            case "uiBaseUrl" -> System.getenv("UIBASEURL");
+            case "uiRemote" -> System.getenv("SELENOID_URL");
+            default -> null;
+        };
+
+        return override != null && !override.isBlank()
+                ? override
+                : INSTANCE.properties.getProperty(key);
     }
 }

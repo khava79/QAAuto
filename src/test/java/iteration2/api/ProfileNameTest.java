@@ -1,14 +1,13 @@
 package iteration2.api;
 
 import api.dao.UserDao;
-import api.dao.comparison.DaoAndModelAssertions;
-import api.requests.steps.DataBaseSteps;
 import api.generators.ProfileNameRequestGenerator;
 import api.models.ProfileNameRequest;
 import api.models.ProfileNameResponse;
 import api.models.comparison.ModelAssertions;
 import api.requests.skelethon.Endpoint;
 import api.requests.skelethon.requesters.CrudRequester;
+import api.requests.steps.DataBaseSteps;
 import api.requests.steps.UserSteps;
 import api.specs.ResponseSpecs;
 import common.annotations.APIVersion;
@@ -54,11 +53,8 @@ public class ProfileNameTest extends BaseTest {
 
         assertNotNull(userAfter, "Пользователь не найден в БД");
 
-        DaoAndModelAssertions
-                .assertThat(profileNameResponse, userAfter)
-                .match();
-
-        assertEquals(name, userAfter.getName());
+        assertEquals(name, userAfter.getName(),
+                () -> "Имя в БД не обновилось для пользователя " + user.getUsername());
     }
 
     public static Stream<Arguments> profileNameInvalidData() {

@@ -13,10 +13,10 @@ public class DepositRequestGenerator {
                 .build();
     }
 
-    public static DepositRequest generate(int accountId, double balance) {
+    public static DepositRequest generate(int accountId, double amount) {
         return DepositRequest.builder()
                 .accountId(accountId)
-                .amount(balance)
+                .amount(amount)
                 .build();
     }
 

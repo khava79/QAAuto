@@ -32,7 +32,8 @@ public class DBRequest {
              PreparedStatement statement = connection.prepareStatement(sql)) {
 
             // Set parameters for conditions
-            if (conditions != null) {
+            if (conditions == null) {
+            } else {
                 for (int i = 0; i < conditions.size(); i++) {
                     statement.setObject(i + 1, conditions.get(i).getValue());
                 }
@@ -56,10 +57,18 @@ public class DBRequest {
                 if (conditions != null && !conditions.isEmpty()) {
                     sql.append(" WHERE ");
                     for (int i = 0; i < conditions.size(); i++) {
-                        if (i > 0) sql.append(" AND ");
+                        if (i > 0) {
+                            sql.append(" AND ");
+                        }
                         sql.append(conditions.get(i).getColumn()).append(" ").append(conditions.get(i).getOperator()).append(" ?");
                     }
                 }
+                break;
+            case INSERT:
+                break;
+            case UPDATE:
+                break;
+            case DELETE:
                 break;
             default:
                 throw new UnsupportedOperationException("Request type " + requestType + " not implemented");

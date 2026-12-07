@@ -27,7 +27,7 @@ public class TimingExtension implements BeforeTestExecutionCallback, AfterTestEx
 
     @Override
     public void afterAll(ExtensionContext extensionContext) throws Exception {
-        durationTimes.forEach( (testName, duration) ->
+        durationTimes.forEach((testName, duration) ->
                 System.out.println("Test '" + testName + "' took " + duration + " ms")
         );
     }

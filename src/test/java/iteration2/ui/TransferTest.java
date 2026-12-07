@@ -4,13 +4,17 @@ import api.generators.DepositRequestGenerator;
 import api.models.CreateAccountResponse;
 import api.models.DepositRequest;
 import api.requests.steps.UserSteps;
+import com.codeborne.selenide.Selenide;
+import com.codeborne.selenide.WebDriverRunner;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import ui.pages.BankAlert;
 import ui.pages.UserDashboard;
+
 import java.util.stream.Stream;
+
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class TransferTest extends BaseUITest {
@@ -30,6 +34,7 @@ public class TransferTest extends BaseUITest {
                             receiverAccount.getAccountNumber(), transferAmount)
                     .checkAlertMessageAndAccept(BankAlert.TRANSFER_SUCCESSFULLY.format(transferAmount));
         } catch (AssertionError e) {
+            printUiState();
             System.out.println("SENDER=" + userSteps.getAccountByNumber(senderAccount.getAccountNumber()).getBalance()
                     + " RECEIVER=" + userSteps.getAccountByNumber(receiverAccount.getAccountNumber()).getBalance());
             throw e;
@@ -37,12 +42,10 @@ public class TransferTest extends BaseUITest {
 
         CreateAccountResponse actualSenderAccount =
                 userSteps.getAccountByNumber(senderAccount.getAccountNumber());
-
         CreateAccountResponse actualReceiverAccount =
                 userSteps.getAccountByNumber(receiverAccount.getAccountNumber());
 
         assertThat(actualSenderAccount.getBalance()).isZero();
-
         assertThat(actualReceiverAccount.getBalance()).isEqualTo(transferAmount);
     }
 
@@ -79,11 +82,11 @@ public class TransferTest extends BaseUITest {
         return Stream.of(
                 Arguments.of(
                         0.0,
-                        BankAlert.TRANSFER_AMOUNT_MUST_BE_AT_LEAST_001.getMessage()
+                        BankAlert.TRANSFER_AMOUNT_MUST_BE_AT_LEAST_0_01.getMessage()
                 ),
                 Arguments.of(
                         -INITIAL_BALANCE,
-                        BankAlert.TRANSFER_AMOUNT_MUST_BE_AT_LEAST_001.getMessage()
+                        BankAlert.TRANSFER_AMOUNT_MUST_BE_AT_LEAST_0_01.getMessage()
                 ),
                 Arguments.of(
                         10000.01,
@@ -91,7 +94,6 @@ public class TransferTest extends BaseUITest {
                 )
         );
     }
-
 
     // TC-TRANS-04
     // Недостаточно средств
@@ -120,16 +122,20 @@ public class TransferTest extends BaseUITest {
     public void userCanNotTransferMoneyToNonexistentAccount() {
         depositMoneyToSenderAccount(INITIAL_BALANCE);
 
-        new UserDashboard().open().transferMoney(senderAccount.getAccountNumber(), user.getUsername(), NONEXISTENT_ACCOUNT_NUMBER,
-                        INITIAL_BALANCE)
-                .checkAlertMessageAndAccept(BankAlert.NO_USER_FOUND_WITH_THIS_ACCOUNT_NUMBER.getMessage());
+        try {
+            new UserDashboard().open().transferMoney(senderAccount.getAccountNumber(), user.getUsername(),
+                            NONEXISTENT_ACCOUNT_NUMBER, INITIAL_BALANCE)
+                    .checkAlertMessageAndAccept(BankAlert.NO_USER_FOUND_WITH_THIS_ACCOUNT_NUMBER.getMessage());
+        } catch (AssertionError e) {
+            printUiState();
+            throw e;
+        }
 
         CreateAccountResponse actualSenderAccount =
                 userSteps.getAccountByNumber(senderAccount.getAccountNumber());
 
         assertThat(actualSenderAccount.getBalance()).isEqualTo(INITIAL_BALANCE);
     }
-
 
     // TC-TRANS-08
     // Пустая сумма
@@ -150,7 +156,6 @@ public class TransferTest extends BaseUITest {
 
         assertThat(actualReceiverAccount.getBalance()).isZero();
     }
-
 
 
     private void depositMoneyToSenderAccount(double amount) {
@@ -175,5 +180,10 @@ public class TransferTest extends BaseUITest {
                 userSpec,
                 depositRequest
         );
+    }
+
+    private void printUiState() {
+        System.out.println("SCREENSHOT=" + Selenide.screenshot("transfer-" + System.currentTimeMillis()));
+        System.out.println("URL=" + WebDriverRunner.url());
     }
 }
