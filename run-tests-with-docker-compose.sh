@@ -79,6 +79,7 @@ MSYS_NO_PATHCONV=1 docker run --rm \
     --network nbank-network \
     -e APIBASEURL=http://backend:4111 \
     -e UIBASEURL=http://nginx \
+    -e DB_URL=jdbc:postgresql://postgres:5432/nbank \
     -e SELENOID_URL=http://selenoid:4444/wd/hub \
     -e SELENOID_UI_URL=http://selenoid-ui:8080 \
     "$image" \

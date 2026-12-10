@@ -195,27 +195,38 @@ public class UserDashboard extends BasePage<UserDashboard> {
         return this;
     }
 
-    private void openFormAndSelectAccount(SelenideElement menuItem, String accountNumber) {
-        for (int attempt = 1; attempt <= 3; attempt++) {
-            menuItem.shouldBe(Condition.visible).click();
-            accountSelector.shouldBe(Condition.visible);
 
+    private void openFormAndSelectAccount(
+            SelenideElement menuItem, String accountNumber) {
+
+        for (int attempt = 1; attempt <= 3; attempt++) {
             try {
+                menuItem.shouldBe(Condition.visible, Condition.enabled)
+                        .click();
+
+                accountSelector.shouldBe(Condition.visible);
+
                 accountSelector.$$("option")
                         .findBy(Condition.text(accountNumber))
                         .shouldBe(Condition.exist, Duration.ofSeconds(4));
-                break; // счёт найден
+
+                accountSelector.selectOptionContainingText(accountNumber);
+
+                accountSelector.getSelectedOption()
+                        .shouldHave(Condition.text(accountNumber));
+
+                return;
+
             } catch (AssertionError e) {
                 if (attempt == 3) {
                     throw e;
                 }
-                Selenide.refresh(); // список мог не загрузиться, перезагружаем
+
+                Selenide.refresh();
             }
         }
-
-        accountSelector.selectOptionContainingText(accountNumber);
-        accountSelector.getSelectedOption().shouldHave(Condition.text(accountNumber));
     }
+
 
 
     private void fillTransferForm(

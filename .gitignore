@@ -40,3 +40,12 @@ build/
 
 ### Test artifacts ###
 swagger-coverage-output/
+
+target/
+.allure/
+allure-results/
+allure-report/
+allure-report-final/
+allure-history-backup/
+exportToHTML/
+test-output/

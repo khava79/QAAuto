@@ -24,6 +24,7 @@ public class Config {
             case "apiBaseUrl" -> System.getenv("APIBASEURL");
             case "uiBaseUrl" -> System.getenv("UIBASEURL");
             case "uiRemote" -> System.getenv("SELENOID_URL");
+            case "db.url" -> System.getenv("DB_URL");
             default -> null;
         };
 

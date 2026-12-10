@@ -3,7 +3,10 @@ package iteration2.ui;
 import api.configs.Config;
 import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.Selenide;
+import com.codeborne.selenide.logevents.SelenideLogger;
 import common.extensions.BrowserMatchExtension;
+import common.helpers.AllureScreenshotListener;
+import io.qameta.allure.selenide.AllureSelenide;
 import iteration2.api.BaseTest;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -22,6 +25,9 @@ public class BaseUITest extends BaseTest {
         Configuration.browser = Config.getProperty("browser");
         Configuration.browserSize = Config.getProperty("browserSize");
 
+        SelenideLogger.addListener("AllureSelenide",
+                new AllureScreenshotListener());
+
         Configuration.browserCapabilities.setCapability("selenoid:options",
                 Map.of("enableVNC", false, "enableLog", true)
         );
@@ -29,7 +35,7 @@ public class BaseUITest extends BaseTest {
 
         Configuration.timeout = 10000;
         Configuration.pageLoadTimeout = 60000;
-        Configuration.pageLoadStrategy = "eager";
+        Configuration.pageLoadStrategy = "normal";
         Configuration.headless = true;
     }
 

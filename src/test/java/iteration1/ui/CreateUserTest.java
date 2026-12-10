@@ -41,10 +41,11 @@ public class CreateUserTest extends BaseUITest {
         CreateUserRequest newUser = RandomModelGenerator.generate(CreateUserRequest.class);
         newUser.setUsername("a");
 
-        assertTrue(new AdminPanel().open().createUser(newUser.getUsername(), newUser.getPassword())
-                .checkAlertMessageAndAccept(BankAlert.USERNAME_MUST_BE_BETWEEN_3_AND_15_CHARACTERS.getMessage())
-                .getAllUsers().stream().noneMatch(userBage -> userBage.getUsername().equals(newUser.getUsername())));
-
+        new AdminPanel().open()
+                .createUser(newUser.getUsername(), newUser.getPassword())
+                .checkAlertMessageAndAccept(
+                        BankAlert.USERNAME_MUST_BE_BETWEEN_3_AND_15_CHARACTERS.getMessage())
+                .checkUserAbsent(newUser.getUsername());
 
         long usersWithSameUsernameAsNewUser = AdminSteps.getAllUsers().stream().
                 filter(user -> user.getUsername().equals(newUser.getUsername())).count();

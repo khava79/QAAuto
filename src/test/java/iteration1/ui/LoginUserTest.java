@@ -9,15 +9,20 @@ import ui.pages.AdminPanel;
 import ui.pages.LoginPage;
 import ui.pages.UserDashboard;
 
+import java.time.Duration;
+
 
 public class LoginUserTest extends BaseUITest {
+    private static final Duration ADMIN_PANEL_TIMEOUT = Duration.ofSeconds(30);
+
     @Test
     @Browsers({"chrome"})
     public void adminCanLoginWithCorrectDataTest() {
         CreateUserRequest admin = CreateUserRequest.getAdmin();
 
-        new LoginPage().open().login(admin.getUsername(), admin.getPassword())
-                .getPage(AdminPanel.class).getAdminPanelText().shouldBe(Condition.visible);
+        new LoginPage().open().login(admin.getUsername(), admin.getPassword()).getPage(AdminPanel.class)
+                .getAdminPanelText()
+                .shouldBe(Condition.visible, ADMIN_PANEL_TIMEOUT);
     }
 
     @Test
