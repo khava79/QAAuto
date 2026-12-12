@@ -9,6 +9,7 @@ import api.models.comparison.ModelAssertions;
 import api.requests.skelethon.Endpoint;
 import api.requests.skelethon.requesters.CrudRequester;
 import api.requests.skelethon.requesters.ValidatedCrudRequester;
+import api.requests.steps.AdminSteps;
 import api.requests.steps.DataBaseSteps;
 import api.specs.RequestSpecs;
 import api.specs.ResponseSpecs;
@@ -23,56 +24,114 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 public class CreateUserTest extends BaseTest {
+
     @Test
     public void adminCanCreateUserWithCorrectData() {
-        // подготовка данных
         CreateUserRequest createUserRequest =
                 RandomModelGenerator.generate(CreateUserRequest.class);
 
-        // post запрос
-        CreateUserResponse createUserResponse = new ValidatedCrudRequester<CreateUserResponse>
-                (RequestSpecs.adminSpec(),
+        CreateUserResponse createUserResponse =
+                new ValidatedCrudRequester<CreateUserResponse>(
+                        RequestSpecs.adminSpec(),
                         ResponseSpecs.entityWasCreated(),
                         Endpoint.ADMIN_USER)
-                .post(createUserRequest);
+                        .post(createUserRequest);
 
+        ModelAssertions.assertThatModels(
+                createUserRequest, createUserResponse).match();
 
-        ModelAssertions.assertThatModels(createUserRequest, createUserResponse).match();
+        UserDao userDao = DataBaseSteps.getUserByUsername(
+                createUserRequest.getUsername());
 
-        // проверка через базу данных
-        UserDao userDao = DataBaseSteps.getUserByUsername(createUserRequest.getUsername());
-        DaoAndModelAssertions.assertThat(createUserResponse, userDao).match();
+        DaoAndModelAssertions.assertThat(
+                createUserResponse, userDao).match();
     }
 
     public static Stream<Arguments> userInvalidData() {
         return Stream.of(
-                // username field validation
-                Arguments.of("   ", "Password33$", "USER", "username",
-                        List.of("must not be blank", "must match \"^[\\w\\.\\-]+$\"")),
-                Arguments.of("ab", "Password33$", "USER", "username",
-                        List.of("size must be between 3 and 15")),
-                Arguments.of("abc$", "Password33$", "USER", "username",
-                        List.of("must match \"^[\\w\\.\\-]+$\"")),
-                Arguments.of("abc%", "Password33$", "USER", "username",
-                        List.of("must match \"^[\\w\\.\\-]+$\""))
+                Arguments.of(
+                        "   ", "Password33$", "USER", "username",
+                        List.of(
+                                "must not be blank",
+                                "must match \"^[\\w\\.\\-]+$\"")
+                ),
+                Arguments.of(
+                        "ab", "Password33$", "USER", "username",
+                        List.of("size must be between 3 and 15")
+                ),
+                Arguments.of(
+                        "abc$", "Password33$", "USER", "username",
+                        List.of("must match \"^[\\w\\.\\-]+$\"")
+                ),
+                Arguments.of(
+                        "abc%", "Password33$", "USER", "username",
+                        List.of("must match \"^[\\w\\.\\-]+$\"")
+                )
         );
-
     }
 
     @MethodSource("userInvalidData")
     @ParameterizedTest
-    public void adminCanNotCreateUserWithInvalidData(String username, String password, String role, String errorKey, List<String> errorValues) {
+    public void adminCanNotCreateUserWithInvalidData(
+            String username,
+            String password,
+            String role,
+            String errorKey,
+            List<String> errorValues) {
+
         CreateUserRequest createUserRequest = CreateUserRequest.builder()
                 .username(username)
                 .password(password)
                 .role(role)
                 .build();
 
-        new CrudRequester(RequestSpecs.adminSpec(),
+        new CrudRequester(
+                RequestSpecs.adminSpec(),
                 ResponseSpecs.requestReturnsBadRequest(errorKey, errorValues),
                 Endpoint.ADMIN_USER)
                 .post(createUserRequest);
 
-        assertNull(DataBaseSteps.getUserByUsername(createUserRequest.getUsername()));
+        assertNull(DataBaseSteps.getUserByUsername(
+                createUserRequest.getUsername()));
+    }
+
+    @Test
+    public void unauthorizedUserCannotCreateUserTest() {
+        CreateUserRequest createUserRequest =
+                RandomModelGenerator.generate(CreateUserRequest.class);
+
+        assertNull(DataBaseSteps.getUserByUsername(
+                createUserRequest.getUsername()));
+
+        new CrudRequester(
+                RequestSpecs.unauthSpec(),
+                ResponseSpecs.requestReturnsUnauthorized(),
+                Endpoint.ADMIN_USER)
+                .post(createUserRequest);
+
+        assertNull(DataBaseSteps.getUserByUsername(
+                createUserRequest.getUsername()));
+    }
+
+    @Test
+    public void regularUserCannotCreateUserTest() {
+        CreateUserRequest regularUser = AdminSteps.createUser();
+
+        CreateUserRequest createUserRequest =
+                RandomModelGenerator.generate(CreateUserRequest.class);
+
+        assertNull(DataBaseSteps.getUserByUsername(
+                createUserRequest.getUsername()));
+
+        new CrudRequester(
+                RequestSpecs.authAsUser(
+                        regularUser.getUsername(),
+                        regularUser.getPassword()),
+                ResponseSpecs.requestReturnsForbidden(),
+                Endpoint.ADMIN_USER)
+                .post(createUserRequest);
+
+        assertNull(DataBaseSteps.getUserByUsername(
+                createUserRequest.getUsername()));
     }
 }

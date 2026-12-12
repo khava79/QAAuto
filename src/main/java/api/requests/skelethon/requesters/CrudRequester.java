@@ -61,9 +61,16 @@ public class CrudRequester extends HttpRequest implements CrudEndpointInterface,
     }
 
     @Override
-    @Step("DELETE запрос на {endpoint} с id {id}")
-    public Object delete(long id) {
-        return null;
+    public ValidatableResponse delete(long id) {
+        return StepLogger.log("DELETE request to " + endpoint.getUrl() + " with ID " + id, () -> {
+            return given()
+                    .spec(requestSpecification)
+                    .pathParam("id", id)
+                    .delete(API_VERSION + endpoint.getUrl())
+                    .then()
+                    .assertThat()
+                    .spec(responseSpecification);
+        });
     }
 
     @Override

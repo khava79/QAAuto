@@ -182,4 +182,5 @@ public class TransferTest extends BaseTest {
         assertEquals(senderBefore, senderAfter);
         assertEquals(receiverBefore, receiverAfter);
     }
+
 }

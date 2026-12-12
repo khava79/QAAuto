@@ -83,4 +83,22 @@ public class ResponseSpecs {
                 .expectBody(field, Matchers.contains(message))
                 .build();
     }
+
+    public static ResponseSpecification requestReturnsUnauthorized() {
+        return defaultResponseBuilder()
+                .expectStatusCode(HttpStatus.SC_UNAUTHORIZED)
+                .build();
+    }
+
+    public static ResponseSpecification requestReturnsForbidden() {
+        return defaultResponseBuilder()
+                .expectStatusCode(HttpStatus.SC_FORBIDDEN)
+                .build();
+    }
+
+    public static ResponseSpecification requestReturnsNotFound() {
+        return defaultResponseBuilder()
+                .expectStatusCode(HttpStatus.SC_NOT_FOUND)
+                .build();
+    }
 }

@@ -21,7 +21,8 @@ public class LoginUserTest extends BaseTest {
                 .password("admin")
                 .build();
 
-        new ValidatedCrudRequester<CreateUserResponse>(RequestSpecs.unauthSpec(),
+        new ValidatedCrudRequester<CreateUserResponse>(
+                RequestSpecs.unauthSpec(),
                 ResponseSpecs.requestReturnsOK(),
                 Endpoint.LOGIN)
                 .post(userRequest);
@@ -31,10 +32,31 @@ public class LoginUserTest extends BaseTest {
     public void userCanGenerateAuthTokenTest() {
         CreateUserRequest userRequest = AdminSteps.createUser();
 
-        new CrudRequester(RequestSpecs.unauthSpec(),
+        new CrudRequester(
+                RequestSpecs.unauthSpec(),
                 ResponseSpecs.requestReturnsOK(),
                 Endpoint.LOGIN)
-                .post(LoginUserRequest.builder().username(userRequest.getUsername()).password(userRequest.getPassword()).build())
+                .post(LoginUserRequest.builder()
+                        .username(userRequest.getUsername())
+                        .password(userRequest.getPassword())
+                        .build())
                 .header("Authorization", Matchers.notNullValue());
+    }
+
+    @Test
+    public void userCannotGenerateAuthTokenWithInvalidPasswordTest() {
+        CreateUserRequest userRequest = AdminSteps.createUser();
+
+        LoginUserRequest loginRequest = LoginUserRequest.builder()
+                .username(userRequest.getUsername())
+                .password(userRequest.getPassword() + "1")
+                .build();
+
+        new CrudRequester(
+                RequestSpecs.unauthSpec(),
+                ResponseSpecs.requestReturnsUnauthorized(),
+                Endpoint.LOGIN)
+                .post(loginRequest)
+                .header("Authorization", Matchers.nullValue());
     }
 }

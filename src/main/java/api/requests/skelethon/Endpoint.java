@@ -60,6 +60,12 @@ public enum Endpoint {
             "/api/v1/accounts/fraud-check/{transactionId}",
             BaseModel.class,
             FraudCheckResponse.class
+    ),
+
+    ADMIN_USER_BY_ID(
+            "/admin/users/{id}",
+            BaseModel.class,
+            BaseModel.class
     );
 
     private final String url;
