@@ -1,0 +1,13 @@
+services:
+  backend:
+    image: nobugsme/nbank:with_database_with_fix_with_swagger
+
+  frontend:
+    image: nobugsme/nbank-ui:preprod_version
+
+  postgres:
+    volumes:
+      - test_version_data:/var/lib/postgresql/data
+
+volumes:
+  test_version_data:

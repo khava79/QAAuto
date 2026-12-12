@@ -47,10 +47,14 @@ public class CreateUserTest extends BaseTest {
     public static Stream<Arguments> userInvalidData() {
         return Stream.of(
                 // username field validation
-                Arguments.of("   ", "Password33$", "USER", "username", List.of("Username cannot be blank", "Username must contain only letters, digits, dashes, underscores, and dots")),
-                Arguments.of("ab", "Password33$", "USER", "username", List.of("Username must be between 3 and 15 characters")),
-                Arguments.of("abc$", "Password33$", "USER", "username", List.of("Username must contain only letters, digits, dashes, underscores, and dots")),
-                Arguments.of("abc%", "Password33$", "USER", "username", List.of("Username must contain only letters, digits, dashes, underscores, and dots"))
+                Arguments.of("   ", "Password33$", "USER", "username",
+                        List.of("must not be blank", "must match \"^[\\w\\.\\-]+$\"")),
+                Arguments.of("ab", "Password33$", "USER", "username",
+                        List.of("size must be between 3 and 15")),
+                Arguments.of("abc$", "Password33$", "USER", "username",
+                        List.of("must match \"^[\\w\\.\\-]+$\"")),
+                Arguments.of("abc%", "Password33$", "USER", "username",
+                        List.of("must match \"^[\\w\\.\\-]+$\""))
         );
 
     }

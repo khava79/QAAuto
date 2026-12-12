@@ -78,8 +78,7 @@ public class UserSteps {
         return StepLogger.log("Update the profile name", () -> {
             return new ValidatedCrudRequester<ProfileNameResponse>(
                     userSpec,
-                    ResponseSpecs.requestReturnsOKWithMessage(
-                            ResponseSpecs.PROFILE_UPDATED_SUCCESSFULLY),
+                    ResponseSpecs.requestReturnsOK(),
                     Endpoint.PROFILE_NAME)
                     .put(profileNameRequest);
         });

@@ -12,9 +12,6 @@ public class ResponseSpecs {
     private ResponseSpecs() {
     }
 
-    public static final String PROFILE_UPDATED_SUCCESSFULLY =
-            "Profile updated successfully";
-
     private static ResponseSpecBuilder defaultResponseBuilder() {
         return new ResponseSpecBuilder();
     }
@@ -68,10 +65,22 @@ public class ResponseSpecs {
                 .build();
     }
 
-    public static ResponseSpecification requestReturnsBadRequestWithMessage(String message) {
+    public static ResponseSpecification requestReturnsBadRequestWithMessage(
+            String message
+    ) {
         return defaultResponseBuilder()
                 .expectStatusCode(HttpStatus.SC_BAD_REQUEST)
                 .expectBody("message", Matchers.equalTo(message))
+                .build();
+    }
+
+    public static ResponseSpecification requestReturnsBadRequestWithValidationError(
+            String field,
+            String message
+    ) {
+        return defaultResponseBuilder()
+                .expectStatusCode(HttpStatus.SC_BAD_REQUEST)
+                .expectBody(field, Matchers.contains(message))
                 .build();
     }
 }

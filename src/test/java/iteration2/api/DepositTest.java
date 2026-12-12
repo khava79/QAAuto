@@ -12,6 +12,7 @@ import api.requests.steps.DataBaseSteps;
 import api.requests.steps.UserSteps;
 import api.specs.ResponseSpecs;
 import common.annotations.APIVersion;
+import io.restassured.specification.ResponseSpecification;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -105,9 +106,15 @@ public class DepositTest extends BaseTest {
 
     public static Stream<Arguments> depositInvalidData() {
         return Stream.of(
-                Arguments.of(0, "Invalid account or amount"),
-                Arguments.of(-100, "Invalid account or amount"),
-                Arguments.of(5000.01, "Deposit amount exceeds the 5000 limit")
+                Arguments.of(0,
+                        ResponseSpecs.requestReturnsBadRequestWithValidationError(
+                                "amount", "must be greater than 0")),
+                Arguments.of(-100,
+                        ResponseSpecs.requestReturnsBadRequestWithValidationError(
+                                "amount", "must be greater than 0")),
+                Arguments.of(5000.01,
+                        ResponseSpecs.requestReturnsBadRequestWithMessage(
+                                "Deposit amount exceeds the 5000 limit"))
         );
     }
 
@@ -115,7 +122,7 @@ public class DepositTest extends BaseTest {
     @ParameterizedTest
     public void userCanNotDepositMoneyWithInvalidAmount(
             double balance,
-            String errorMessage
+            ResponseSpecification responseSpec
     ) {
         AccountDao before = DataBaseSteps.getAccountByAccountNumber(
                 senderAccount.getAccountNumber()
@@ -130,7 +137,7 @@ public class DepositTest extends BaseTest {
 
         new CrudRequester(
                 userSpec,
-                ResponseSpecs.requestReturnsBadRequestWithPlainText(errorMessage),
+                responseSpec,
                 Endpoint.DEPOSIT
         ).post(depositRequest);
 

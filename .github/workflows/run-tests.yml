@@ -2,28 +2,30 @@ name: CI pipeline
 
 on:
   push:
-    paths:
-      - "src/**"
+    branches-ignore:
+      - gh-pages
   pull_request:
-    paths:
-      - "src/**"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  run-api-tests:
-    name: API tests (${{ matrix.suite }})
+  run-tests:
+    name: ${{ matrix.suite }} tests
     runs-on: ubuntu-latest
-
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - suite: regular
-            image: nobugsme/nbank:with_database_with_fix
-            tests: "**/api/**/*Test.java,!**/TransferWithFraudCheckTest.java"
+        suite: [api, ui]
+
+    env:
+      APIBASEURL: http://localhost:4111
+      APIVERSION: /api/v1
+      UIBASEURL: http://nginx
+      UIREMOTE: http://localhost:4444/wd/hub
+      SELENOID_URL: http://localhost:4444/wd/hub
+      COMPOSE_PROJECT_NAME: nbank-homework
 
     steps:
       - name: Checkout repository
@@ -33,88 +35,114 @@ jobs:
         uses: actions/setup-java@v5
         with:
           distribution: corretto
-          java-version: "21"
+          java-version: '21'
+          cache: maven
 
-      - name: Cache Maven repository
-        uses: actions/cache@v4
-        with:
-          path: ~/.m2/repository
-          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
-          restore-keys: |
-            ${{ runner.os }}-maven-
+      - name: Make Maven Wrapper executable
+        run: chmod +x mvnw
 
-      - name: Set up API services
+      - name: Set up services
         working-directory: infra/docker_compose
-        env:
-          NBANK_IMAGE: ${{ matrix.image }}
-        run: bash restart_docker.sh
-
-      - name: Wait for API services
+        shell: bash
         run: |
-          postgres_ready=0
-          for i in $(seq 1 30); do
-            if docker exec nbank-postgres pg_isready -U postgres; then
-              postgres_ready=1
-              break
-            fi
-            sleep 2
-          done
-
-          if [ "$postgres_ready" -ne 1 ]; then
-            docker logs nbank-postgres
-            exit 1
+          compose=(docker compose -f docker-compose.lesson.yml -f docker-compose.test-version.yml)
+          if [ '${{ matrix.suite }}' = 'ui' ]; then
+            docker pull selenoid/vnc:chrome_91.0
+            "${compose[@]}" up -d --wait --wait-timeout 180 postgres backend frontend nginx selenoid
+          else
+            "${compose[@]}" up -d --wait --wait-timeout 180 postgres backend
           fi
 
-          api_ready=0
-          for i in $(seq 1 30); do
-            if curl -sf http://localhost:4111/v3/api-docs > /dev/null; then
-              api_ready=1
-              break
-            fi
-            sleep 2
-          done
-
-          if [ "$api_ready" -ne 1 ]; then
-            docker logs nbank-app
-            exit 1
-          fi
-
-      - name: Debug database
+      - name: Wait for Swagger API and PostgreSQL
+        working-directory: infra/docker_compose
         run: |
-          docker ps -a
-          (ss -ltn | grep 5432) || echo "port 5432 is NOT listening"
-          docker logs nbank-postgres --tail 50
-          docker exec nbank-postgres psql -U postgres -d nbank -c '\dt' || true
+          docker compose -f docker-compose.lesson.yml -f docker-compose.test-version.yml \
+            exec -T postgres pg_isready -U postgres
+          curl --fail --silent --show-error --retry 30 --retry-connrefused \
+            --retry-delay 2 --max-time 10 http://localhost:4111/v3/api-docs -o "$RUNNER_TEMP/swagger.json"
 
-      - name: Download swagger-coverage-commandline
+      - name: Wait for Selenoid and nginx
+        if: matrix.suite == 'ui'
         run: |
-          wget -q https://github.com/viclovsky/swagger-coverage/releases/download/1.5.0/swagger-coverage-1.5.0.zip
-          unzip -q swagger-coverage-1.5.0.zip -d swagger-coverage
-          find swagger-coverage -type f -path '*/bin/swagger-coverage-commandline' -exec chmod +x {} +
+          curl --fail --silent --show-error --retry 30 --retry-connrefused \
+            --retry-delay 2 --max-time 10 http://localhost:4444/status > /dev/null
+          curl --fail --silent --show-error --retry 30 --retry-connrefused \
+            --retry-delay 2 --max-time 10 http://localhost:80/ > /dev/null
+
+      - name: Download Swagger Coverage CLI
+        if: matrix.suite == 'api'
+        run: |
+          curl -fL https://github.com/viclovsky/swagger-coverage/releases/download/1.5.0/swagger-coverage-1.5.0.zip \
+            -o "$RUNNER_TEMP/swagger-coverage.zip"
+          unzip -q "$RUNNER_TEMP/swagger-coverage.zip" -d "$RUNNER_TEMP/swagger-coverage"
+          CLI=$(find "$RUNNER_TEMP/swagger-coverage" -type f -path '*/bin/swagger-coverage-commandline' -print -quit)
+          test -n "$CLI"
+          chmod +x "$CLI"
+          echo "SWAGGER_CLI=$CLI" >> "$GITHUB_ENV"
 
       - name: Run API tests
-        run: ./mvnw -B clean test -Papi "-Dtest=${{ matrix.tests }}"
-        env:
-          APIBASEURL: http://localhost:4111
-          UIBASEURL: http://frontend
-          APIVERSION: /api/v1/
+        if: matrix.suite == 'api'
+        run: ./mvnw -B clean test -Papi '-Dtest=**/api/**/*Test.java,!**/TransferWithFraudCheckTest.java'
+
+      - name: Run UI tests
+        if: matrix.suite == 'ui'
+        run: ./mvnw -B clean test -Pui
 
       - name: Run Swagger coverage
-        if: always()
-        continue-on-error: true
+        if: ${{ always() && matrix.suite == 'api' }}
         run: |
-          OUT=$(find . -type d -name swagger-coverage-output -not -path './swagger-coverage/*' -print -quit)
-          if [ -z "$OUT" ]; then
-            echo "::warning::swagger-coverage-output directory was not found"
-            exit 0
-          fi
+          test -x "$SWAGGER_CLI"
+          test -s "$RUNNER_TEMP/swagger.json"
+          test -d target/swagger-coverage-output
+          "$SWAGGER_CLI" -s "$RUNNER_TEMP/swagger.json" -i target/swagger-coverage-output
+          test -s swagger-coverage-report.html
+          test -s swagger-coverage-results.json
 
-          CLI=$(find swagger-coverage -type f -path '*/bin/swagger-coverage-commandline' -print -quit)
-          "$CLI" -s http://localhost:4111/v3/api-docs -i "$OUT"
+      - name: Upload Swagger report
+        if: ${{ always() && matrix.suite == 'api' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: swagger-report
+          path: |
+            swagger-coverage-report.html
+            swagger-coverage-results.json
+          if-no-files-found: error
 
-  run-ui-tests:
-    name: UI tests
+      - name: Upload Allure results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results-${{ matrix.suite }}
+          path: target/allure-results/
+          if-no-files-found: error
+
+      - name: Service logs on failure
+        if: failure()
+        working-directory: infra/docker_compose
+        run: |
+          docker compose -f docker-compose.lesson.yml -f docker-compose.test-version.yml ps -a
+          docker compose -f docker-compose.lesson.yml -f docker-compose.test-version.yml logs --tail=100
+
+      - name: Clean up services
+        if: always()
+        working-directory: infra/docker_compose
+        run: docker compose -f docker-compose.lesson.yml -f docker-compose.test-version.yml down --remove-orphans
+
+  publish-reports:
+    name: Publish Allure and Swagger reports
+    needs: run-tests
+    if: ${{ always() && !cancelled() && github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    concurrency:
+      group: nbank-pages-reports
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Checkout repository
@@ -124,89 +152,109 @@ jobs:
         uses: actions/setup-java@v5
         with:
           distribution: corretto
-          java-version: "21"
+          java-version: '21'
 
-      - name: Cache Maven repository
-        uses: actions/cache@v4
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Download Allure results from both jobs
+        uses: actions/download-artifact@v4
         with:
-          path: ~/.m2/repository
-          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
-          restore-keys: |
-            ${{ runner.os }}-maven-
+          pattern: allure-results-*
+          path: merged-allure-results
+          merge-multiple: true
 
-      - name: Pull and start UI services
-        working-directory: infra/docker_compose
+      - name: Download Swagger report
+        id: swagger
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: swagger-report
+          path: swagger-report
+
+      - name: Load report history from gh-pages
         run: |
-          docker compose -f docker-compose.lesson.yml pull postgres backend frontend nginx selenoid
-          docker compose -f docker-compose.lesson.yml up -d postgres backend frontend nginx selenoid
+          mkdir -p public
+          refs=$(git ls-remote --heads origin refs/heads/gh-pages)
+          if [ -n "$refs" ]; then
+            git fetch --depth=1 origin refs/heads/gh-pages
+            git archive FETCH_HEAD | tar -x -C public
+          fi
+          mkdir -p public/test-report merged-allure-results/history
+          if [ -d public/test-report/last-history ]; then
+            cp -a public/test-report/last-history/. merged-allure-results/history/
+          fi
 
-      - name: Wait for UI services
+      - name: Install Allure CLI
         run: |
-          compose="docker compose -f infra/docker_compose/docker-compose.lesson.yml"
+          curl -fL https://github.com/allure-framework/allure2/releases/download/2.29.0/allure-2.29.0.tgz \
+            -o "$RUNNER_TEMP/allure.tgz"
+          tar -xzf "$RUNNER_TEMP/allure.tgz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/allure-2.29.0/bin" >> "$GITHUB_PATH"
 
-          postgres_ready=0
-          for i in $(seq 1 30); do
-            if $compose exec -T postgres pg_isready -U postgres; then
-              postgres_ready=1
-              break
-            fi
-            sleep 2
-          done
-
-          if [ "$postgres_ready" -ne 1 ]; then
-            $compose logs postgres
-            exit 1
-          fi
-
-          api_ready=0
-          for i in $(seq 1 30); do
-            if curl -sf http://localhost:4111/v3/api-docs > /dev/null; then
-              api_ready=1
-              break
-            fi
-            sleep 2
-          done
-
-          if [ "$api_ready" -ne 1 ]; then
-            $compose logs backend
-            exit 1
-          fi
-
-          selenoid_ready=0
-          for i in $(seq 1 30); do
-            if curl -sf http://localhost:4444/status > /dev/null; then
-              selenoid_ready=1
-              break
-            fi
-            sleep 2
-          done
-
-          if [ "$selenoid_ready" -ne 1 ]; then
-            $compose logs selenoid
-            exit 1
-          fi
-
-      - name: Pull Chrome image for Selenoid
-        run: docker pull selenoid/vnc:chrome_91.0
-
-      - name: Run UI tests
-        run: ./mvnw -B test -Pui
+      - name: Build Allure report with history
         env:
-          APIBASEURL: http://localhost:4111
-          UIBASEURL: http://nginx
-          SELENOID_URL: http://localhost:4444/wd/hub
-          APIVERSION: /api/v1/
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          RUN_DIR="public/test-report/${GITHUB_RUN_NUMBER}"
+          REPORT_URL="${PAGES_URL%/}/test-report/${GITHUB_RUN_NUMBER}/allure-report/"
+          jq -n \
+            --arg name 'GitHub Actions' \
+            --arg buildName "Run #${GITHUB_RUN_NUMBER}" \
+            --arg buildUrl "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
+            --arg reportUrl "$REPORT_URL" \
+            --argjson buildOrder "$GITHUB_RUN_NUMBER" \
+            '{name:$name,type:"github",buildName:$buildName,buildUrl:$buildUrl,reportName:"Allure Report",reportUrl:$reportUrl,buildOrder:$buildOrder}' \
+            > merged-allure-results/executor.json
+          mkdir -p "$RUN_DIR"
+          allure generate merged-allure-results --clean -o "$RUN_DIR/allure-report"
+          mkdir -p public/test-report/last-history
+          cp -a "$RUN_DIR/allure-report/history/." public/test-report/last-history/
 
-      - name: Stop UI services
+      - name: Build Swagger report directory and report index
+        run: |
+          RUN_DIR="public/test-report/${GITHUB_RUN_NUMBER}"
+          mkdir -p "$RUN_DIR/swagger-coverage"
+          if [ -s swagger-report/swagger-coverage-report.html ]; then
+            cp swagger-report/swagger-coverage-report.html "$RUN_DIR/swagger-coverage/index.html"
+          else
+            printf '%s\n' '<!doctype html><meta charset="utf-8"><p>Swagger report is unavailable for this run.</p>' \
+              > "$RUN_DIR/swagger-coverage/index.html"
+          fi
+          printf '%s\n' '<!doctype html><meta charset="utf-8"><title>Test reports</title><h1>Test reports</h1><p><a href="allure-report/">Allure Report</a></p><p><a href="swagger-coverage/">Swagger Coverage</a></p>' \
+            > "$RUN_DIR/index.html"
+          printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=%s/">\n' \
+            "$GITHUB_RUN_NUMBER" > public/test-report/index.html
+          if [ ! -f public/index.html ]; then
+            printf '%s\n' '<!doctype html><meta charset="utf-8"><a href="test-report/">Latest test reports</a>' > public/index.html
+          fi
+          touch public/.nojekyll
+
+      - name: Save report history to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: public
+          keep_files: true
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Verify Swagger report was generated
         if: always()
-        working-directory: infra/docker_compose
-        run: docker compose -f docker-compose.lesson.yml down --remove-orphans
+        run: test -s swagger-report/swagger-coverage-report.html
 
   build-and-push:
     name: Build and push test image
-    needs:
-      - run-api-tests
-      - run-ui-tests
+    needs: run-tests
     runs-on: ubuntu-latest
 
     steps:
@@ -217,11 +265,13 @@ jobs:
         uses: actions/setup-java@v5
         with:
           distribution: corretto
-          java-version: "21"
+          java-version: '21'
           cache: maven
 
       - name: Build with Maven and Checkstyle
-        run: ./mvnw -B -DskipTests clean verify
+        run: |
+          chmod +x mvnw
+          ./mvnw -B -DskipTests clean verify
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3

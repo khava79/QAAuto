@@ -13,15 +13,8 @@ import lombok.NoArgsConstructor;
 @Builder
 public class ProfileNameResponse extends BaseModel {
 
-    private String message;
-    private Customer customer;
-
-    @JsonIgnoreProperties(ignoreUnknown = true)
-    @Data
-    @AllArgsConstructor
-    @NoArgsConstructor
-    @Builder
-    public static class Customer {
-        private String name;
-    }
+    private long id;
+    private String username;
+    private String name;
+    private String role;
 }
