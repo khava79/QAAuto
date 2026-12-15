@@ -1,0 +1,17 @@
+﻿NAMESPACE     NAME                               READY   STATUS    RESTARTS   AGE     IP             NODE       NOMINATED NODE   READINESS GATES
+default       backend-6fd677f9cf-w9lkt           1/1     Running   0          4h50m   10.244.0.4     minikube   <none>           <none>
+default       frontend-556f8787dd-46lb2          1/1     Running   0          173m    10.244.0.5     minikube   <none>           <none>
+default       frontend-556f8787dd-h8jzd          1/1     Running   0          4m19s   10.244.0.11    minikube   <none>           <none>
+default       frontend-556f8787dd-s4x2b          1/1     Running   0          4m19s   10.244.0.12    minikube   <none>           <none>
+default       nginx-68669fb577-kt2mp             1/1     Running   0          144m    10.244.0.6     minikube   <none>           <none>
+default       postgres-7b47cd5d75-zh66k          1/1     Running   0          4h50m   10.244.0.3     minikube   <none>           <none>
+default       selenoid-5c6bdfd5f4-sbh7b          1/1     Running   0          49m     192.168.49.2   minikube   <none>           <none>
+default       selenoid-ui-6dfc67f8f9-s6gg7       1/1     Running   0          73m     10.244.0.9     minikube   <none>           <none>
+kube-system   coredns-559f6c778d-n6mpp           1/1     Running   0          6h11m   10.244.0.2     minikube   <none>           <none>
+kube-system   etcd-minikube                      1/1     Running   0          6h11m   192.168.49.2   minikube   <none>           <none>
+kube-system   kindnet-f9q5z                      1/1     Running   0          6h11m   192.168.49.2   minikube   <none>           <none>
+kube-system   kube-apiserver-minikube            1/1     Running   0          6h11m   192.168.49.2   minikube   <none>           <none>
+kube-system   kube-controller-manager-minikube   1/1     Running   0          6h11m   192.168.49.2   minikube   <none>           <none>
+kube-system   kube-proxy-vrjzt                   1/1     Running   0          6h11m   192.168.49.2   minikube   <none>           <none>
+kube-system   kube-scheduler-minikube            1/1     Running   0          6h11m   192.168.49.2   minikube   <none>           <none>
+kube-system   storage-provisioner                1/1     Running   0          6h11m   192.168.49.2   minikube   <none>           <none>

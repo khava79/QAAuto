@@ -1,0 +1,2 @@
+﻿NAME 	NAMESPACE	REVISION	UPDATED                              	STATUS  	CHART      	APP VERSION
+nbank	default  	11      	2026-12-15 22:47:03.0865169 +0300 MSK	deployed	nbank-0.0.1	1.0.0      

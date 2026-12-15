@@ -13,3 +13,22 @@ postgres:
   username: postgres
   password: postgres
   storage: 1Gi
+
+frontend:
+  image: nobugsme/nbank-ui:preprod_version
+  port: 80
+
+nginx:
+  image: nginx:latest
+  port: 80
+
+selenoid:
+  image: aerokube/selenoid:latest
+  port: 4444
+  dockerApiVersion: "1.40"
+  containerNetwork: bridge
+  limit: 3
+
+selenoidUi:
+  image: aerokube/selenoid-ui:latest
+  port: 8080

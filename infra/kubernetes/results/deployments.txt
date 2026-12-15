@@ -1,0 +1,7 @@
+﻿NAME          READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS    IMAGES                                               SELECTOR
+backend       1/1     1            1           4h50m   backend       nobugsme/nbank:with_database_with_fix_with_swagger   app=backend
+frontend      3/3     3            3           174m    frontend      nobugsme/nbank-ui:preprod_version                    app=frontend
+nginx         1/1     1            1           144m    nginx         nginx:latest                                         app=nginx
+postgres      1/1     1            1           4h50m   postgres      postgres:15                                          app=postgres
+selenoid      1/1     1            1           111m    selenoid      aerokube/selenoid:latest                             app=selenoid
+selenoid-ui   1/1     1            1           74m     selenoid-ui   aerokube/selenoid-ui:latest                          app=selenoid-ui

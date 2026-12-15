@@ -1,0 +1,8 @@
+﻿NAME                ADDRESSTYPE   PORTS   ENDPOINTS                            AGE
+backend-jv95s       IPv4          4111    10.244.0.4                           4h50m
+frontend-j7j5q      IPv4          80      10.244.0.5,10.244.0.11,10.244.0.12   174m
+kubernetes          IPv4          8443    192.168.49.2                         6h12m
+nginx-7tbcn         IPv4          80      10.244.0.6                           144m
+postgres-zkvtt      IPv4          5432    10.244.0.3                           4h50m
+selenoid-lt6vb      IPv4          4444    192.168.49.2                         111m
+selenoid-ui-hczf5   IPv4          8080    10.244.0.9                           111m
