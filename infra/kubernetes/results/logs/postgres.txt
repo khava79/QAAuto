@@ -1,12 +1,12 @@
 ﻿[pod/postgres-7b47cd5d75-zh66k/postgres] The files belonging to this database system will be owned by user "postgres".
 [pod/postgres-7b47cd5d75-zh66k/postgres] This user must also own the server process.
-[pod/postgres-7b47cd5d75-zh66k/postgres] 
+[pod/postgres-7b47cd5d75-zh66k/postgres]
 [pod/postgres-7b47cd5d75-zh66k/postgres] The database cluster will be initialized with locale "en_US.utf8".
 [pod/postgres-7b47cd5d75-zh66k/postgres] The default database encoding has accordingly been set to "UTF8".
 [pod/postgres-7b47cd5d75-zh66k/postgres] The default text search configuration will be set to "english".
-[pod/postgres-7b47cd5d75-zh66k/postgres] 
+[pod/postgres-7b47cd5d75-zh66k/postgres]
 [pod/postgres-7b47cd5d75-zh66k/postgres] Data page checksums are disabled.
-[pod/postgres-7b47cd5d75-zh66k/postgres] 
+[pod/postgres-7b47cd5d75-zh66k/postgres]
 [pod/postgres-7b47cd5d75-zh66k/postgres] fixing permissions on existing directory /var/lib/postgresql/data ... ok
 [pod/postgres-7b47cd5d75-zh66k/postgres] creating subdirectories ... ok
 [pod/postgres-7b47cd5d75-zh66k/postgres] selecting dynamic shared memory implementation ... posix
@@ -19,12 +19,12 @@
 [pod/postgres-7b47cd5d75-zh66k/postgres] initdb: warning: enabling "trust" authentication for local connections
 [pod/postgres-7b47cd5d75-zh66k/postgres] initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
 [pod/postgres-7b47cd5d75-zh66k/postgres] syncing data to disk ... ok
-[pod/postgres-7b47cd5d75-zh66k/postgres] 
-[pod/postgres-7b47cd5d75-zh66k/postgres] 
+[pod/postgres-7b47cd5d75-zh66k/postgres]
+[pod/postgres-7b47cd5d75-zh66k/postgres]
 [pod/postgres-7b47cd5d75-zh66k/postgres] Success. You can now start the database server using:
-[pod/postgres-7b47cd5d75-zh66k/postgres] 
+[pod/postgres-7b47cd5d75-zh66k/postgres]
 [pod/postgres-7b47cd5d75-zh66k/postgres]     pg_ctl -D /var/lib/postgresql/data -l logfile start
-[pod/postgres-7b47cd5d75-zh66k/postgres] 
+[pod/postgres-7b47cd5d75-zh66k/postgres]
 [pod/postgres-7b47cd5d75-zh66k/postgres] waiting for server to start....2026-12-15 15:47:00.927 UTC [50] LOG:  starting PostgreSQL 15.20 (Debian 15.20-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
 [pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 15:47:00.931 UTC [50] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
 [pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 15:47:00.945 UTC [53] LOG:  database system was shut down at 2026-12-15 15:47:00 UTC
@@ -32,10 +32,10 @@
 [pod/postgres-7b47cd5d75-zh66k/postgres]  done
 [pod/postgres-7b47cd5d75-zh66k/postgres] server started
 [pod/postgres-7b47cd5d75-zh66k/postgres] CREATE DATABASE
-[pod/postgres-7b47cd5d75-zh66k/postgres] 
-[pod/postgres-7b47cd5d75-zh66k/postgres] 
+[pod/postgres-7b47cd5d75-zh66k/postgres]
+[pod/postgres-7b47cd5d75-zh66k/postgres]
 [pod/postgres-7b47cd5d75-zh66k/postgres] /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
-[pod/postgres-7b47cd5d75-zh66k/postgres] 
+[pod/postgres-7b47cd5d75-zh66k/postgres]
 [pod/postgres-7b47cd5d75-zh66k/postgres] waiting for server to shut down...2026-12-15 15:47:01.136 UTC [50] LOG:  received fast shutdown request
 [pod/postgres-7b47cd5d75-zh66k/postgres] .2026-12-15 15:47:01.141 UTC [50] LOG:  aborting any active transactions
 [pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 15:47:01.143 UTC [50] LOG:  background worker "logical replication launcher" (PID 56) exited with exit code 1
@@ -45,9 +45,9 @@
 [pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 15:47:01.238 UTC [50] LOG:  database system is shut down
 [pod/postgres-7b47cd5d75-zh66k/postgres]  done
 [pod/postgres-7b47cd5d75-zh66k/postgres] server stopped
-[pod/postgres-7b47cd5d75-zh66k/postgres] 
+[pod/postgres-7b47cd5d75-zh66k/postgres]
 [pod/postgres-7b47cd5d75-zh66k/postgres] PostgreSQL init process complete; ready for start up.
-[pod/postgres-7b47cd5d75-zh66k/postgres] 
+[pod/postgres-7b47cd5d75-zh66k/postgres]
 [pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 15:47:01.366 UTC [1] LOG:  starting PostgreSQL 15.20 (Debian 15.20-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
 [pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 15:47:01.366 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
 [pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 15:47:01.366 UTC [1] LOG:  listening on IPv6 address "::", port 5432
