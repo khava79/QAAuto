@@ -1,0 +1,15 @@
+imagePullPolicy: IfNotPresent
+replicaCount: 1
+
+backend:
+  image: nobugsme/nbank:with_database_with_fix_with_swagger
+  port: 4111
+
+postgres:
+  image: postgres:15
+  host: postgres
+  port: 5432
+  database: nbank
+  username: postgres
+  password: postgres
+  storage: 1Gi
