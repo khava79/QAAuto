@@ -1,0 +1,4 @@
+﻿NAME               DATA   AGE
+kube-root-ca.crt   1      6h12m
+nginx-config       1      144m
+selenoid-config    1      111m

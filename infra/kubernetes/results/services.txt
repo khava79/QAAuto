@@ -1,0 +1,8 @@
+﻿NAME          TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE     SELECTOR
+backend       NodePort    10.109.201.79    <none>        4111:31431/TCP   4h50m   app=backend
+frontend      ClusterIP   10.106.235.21    <none>        80/TCP           173m    app=frontend
+kubernetes    ClusterIP   10.96.0.1        <none>        443/TCP          6h11m   <none>
+nginx         ClusterIP   10.96.245.175    <none>        80/TCP           144m    app=nginx
+postgres      ClusterIP   10.104.24.255    <none>        5432/TCP         4h50m   app=postgres
+selenoid      ClusterIP   10.96.102.21     <none>        4444/TCP         111m    app=selenoid
+selenoid-ui   ClusterIP   10.110.128.102   <none>        8080/TCP         111m    app=selenoid-ui

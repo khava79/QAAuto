@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: selenoid
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+  selector:
+    matchLabels:
+      app: selenoid
+  template:
+    metadata:
+      labels:
+        app: selenoid
+      annotations:
+        checksum/config: {{ .Files.Get "files/browsers.json" | sha256sum | quote }}
+    spec:
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      automountServiceAccountToken: false
+      containers:
+        - name: selenoid
+          image: {{ .Values.selenoid.image | quote }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          ports:
+            - containerPort: {{ .Values.selenoid.port }}
+          env:
+            - name: DOCKER_API_VERSION
+              value: {{ .Values.selenoid.dockerApiVersion | quote }}
+          args:
+            - "-conf"
+            - "/etc/selenoid/browsers.json"
+            - "-container-network"
+            - {{ .Values.selenoid.containerNetwork | quote }}
+            - "-limit"
+            - {{ .Values.selenoid.limit | quote }}
+            - "-disable-privileged"
+          volumeMounts:
+            - name: docker-socket
+              mountPath: /var/run/docker.sock
+            - name: selenoid-config-volume
+              mountPath: /etc/selenoid
+              readOnly: true
+          readinessProbe:
+            httpGet:
+              path: /ping
+              port: {{ .Values.selenoid.port }}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 5
+      volumes:
+        - name: docker-socket
+          hostPath:
+            path: /var/run/docker.sock
+            type: Socket
+        - name: selenoid-config-volume
+          configMap:
+            name: selenoid-config

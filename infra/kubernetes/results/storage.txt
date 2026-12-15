@@ -1,0 +1,6 @@
+﻿NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                  STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+pvc-067c47d3-57ce-4b81-a8ea-83cbe2a3e316   1Gi        RWO            Delete           Bound    default/postgres-pvc   standard       <unset>                          4h51m
+NAME           STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+postgres-pvc   Bound    pvc-067c47d3-57ce-4b81-a8ea-83cbe2a3e316   1Gi        RWO            standard       <unset>                 4h51m
+NAME                 PROVISIONER                RECLAIMPOLICY   VOLUMEBINDINGMODE   ALLOWVOLUMEEXPANSION   AGE
+standard (default)   k8s.io/minikube-hostpath   Delete          Immediate           false                  6h12m

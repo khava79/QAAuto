@@ -1,0 +1,107 @@
+﻿[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.created_at,
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.name,
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.password,
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.role,
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.updated_at,
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.username
+[pod/backend-6fd677f9cf-w9lkt/backend]     from
+[pod/backend-6fd677f9cf-w9lkt/backend]         customers c1_0
+[pod/backend-6fd677f9cf-w9lkt/backend]     where
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.username=?
+[pod/backend-6fd677f9cf-w9lkt/backend] {"timestamp":"2026-12-15T19:56:58.066750482Z","logger_name":"me.nobugs.bank.controllers.AccountController","thread_name":"http-nio-4111-exec-10","level":"INFO","message":"Request to get transactions: user='GJNwj7jYXu', accountId=330"}
+[pod/backend-6fd677f9cf-w9lkt/backend] Hibernate:
+[pod/backend-6fd677f9cf-w9lkt/backend]     select
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.id,
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.created_at,
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.name,
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.password,
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.role,
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.updated_at,
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.username
+[pod/backend-6fd677f9cf-w9lkt/backend]     from
+[pod/backend-6fd677f9cf-w9lkt/backend]         customers c1_0
+[pod/backend-6fd677f9cf-w9lkt/backend]     where
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.username=?
+[pod/backend-6fd677f9cf-w9lkt/backend] Hibernate:
+[pod/backend-6fd677f9cf-w9lkt/backend]     select
+[pod/backend-6fd677f9cf-w9lkt/backend]         a1_0.id,
+[pod/backend-6fd677f9cf-w9lkt/backend]         a1_0.account_number,
+[pod/backend-6fd677f9cf-w9lkt/backend]         a1_0.balance,
+[pod/backend-6fd677f9cf-w9lkt/backend]         a1_0.created_at,
+[pod/backend-6fd677f9cf-w9lkt/backend]         a1_0.customer_id,
+[pod/backend-6fd677f9cf-w9lkt/backend]         a1_0.updated_at
+[pod/backend-6fd677f9cf-w9lkt/backend]     from
+[pod/backend-6fd677f9cf-w9lkt/backend]         accounts a1_0
+[pod/backend-6fd677f9cf-w9lkt/backend]     where
+[pod/backend-6fd677f9cf-w9lkt/backend]         a1_0.id=?
+[pod/backend-6fd677f9cf-w9lkt/backend] Hibernate:
+[pod/backend-6fd677f9cf-w9lkt/backend]     select
+[pod/backend-6fd677f9cf-w9lkt/backend]         t1_0.account_id,
+[pod/backend-6fd677f9cf-w9lkt/backend]         t1_0.id,
+[pod/backend-6fd677f9cf-w9lkt/backend]         t1_0.amount,
+[pod/backend-6fd677f9cf-w9lkt/backend]         t1_0.created_at,
+[pod/backend-6fd677f9cf-w9lkt/backend]         t1_0.related_account_id,
+[pod/backend-6fd677f9cf-w9lkt/backend]         t1_0.timestamp,
+[pod/backend-6fd677f9cf-w9lkt/backend]         t1_0.type
+[pod/backend-6fd677f9cf-w9lkt/backend]     from
+[pod/backend-6fd677f9cf-w9lkt/backend]         transactions t1_0
+[pod/backend-6fd677f9cf-w9lkt/backend]     where
+[pod/backend-6fd677f9cf-w9lkt/backend]         t1_0.account_id=?
+[pod/backend-6fd677f9cf-w9lkt/backend] {"timestamp":"2026-12-15T19:56:58.071016582Z","logger_name":"me.nobugs.bank.controllers.AccountController","thread_name":"http-nio-4111-exec-10","level":"INFO","message":"Returning 1 transactions for accountId=330"}
+[pod/backend-6fd677f9cf-w9lkt/backend] Hibernate:
+[pod/backend-6fd677f9cf-w9lkt/backend]     select
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.id,
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.created_at,
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.name,
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.password,
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.role,
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.updated_at,
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.username
+[pod/backend-6fd677f9cf-w9lkt/backend]     from
+[pod/backend-6fd677f9cf-w9lkt/backend]         customers c1_0
+[pod/backend-6fd677f9cf-w9lkt/backend]     where
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.username=?
+[pod/backend-6fd677f9cf-w9lkt/backend] {"timestamp":"2026-12-15T19:57:01.2391321Z","logger_name":"me.nobugs.bank.controllers.CustomerController","thread_name":"http-nio-4111-exec-17","level":"INFO","message":"Fetching accounts for user 'GJNwj7jYXu'"}
+[pod/backend-6fd677f9cf-w9lkt/backend] Hibernate:
+[pod/backend-6fd677f9cf-w9lkt/backend]     select
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.id,
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.created_at,
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.name,
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.password,
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.role,
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.updated_at,
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.username
+[pod/backend-6fd677f9cf-w9lkt/backend]     from
+[pod/backend-6fd677f9cf-w9lkt/backend]         customers c1_0
+[pod/backend-6fd677f9cf-w9lkt/backend]     where
+[pod/backend-6fd677f9cf-w9lkt/backend]         c1_0.username=?
+[pod/backend-6fd677f9cf-w9lkt/backend] {"timestamp":"2026-12-15T19:57:01.2410827Z","logger_name":"me.nobugs.bank.controllers.CustomerController","thread_name":"http-nio-4111-exec-17","level":"INFO","message":"Accounts fetched successfully for user 'GJNwj7jYXu'"}
+[pod/backend-6fd677f9cf-w9lkt/backend] Hibernate:
+[pod/backend-6fd677f9cf-w9lkt/backend]     select
+[pod/backend-6fd677f9cf-w9lkt/backend]         a1_0.id,
+[pod/backend-6fd677f9cf-w9lkt/backend]         a1_0.account_number,
+[pod/backend-6fd677f9cf-w9lkt/backend]         a1_0.balance,
+[pod/backend-6fd677f9cf-w9lkt/backend]         a1_0.created_at,
+[pod/backend-6fd677f9cf-w9lkt/backend]         a1_0.customer_id,
+[pod/backend-6fd677f9cf-w9lkt/backend]         t1_0.account_id,
+[pod/backend-6fd677f9cf-w9lkt/backend]         t1_0.id,
+[pod/backend-6fd677f9cf-w9lkt/backend]         t1_0.amount,
+[pod/backend-6fd677f9cf-w9lkt/backend]         t1_0.created_at,
+[pod/backend-6fd677f9cf-w9lkt/backend]         t1_0.related_account_id,
+[pod/backend-6fd677f9cf-w9lkt/backend]         t1_0.timestamp,
+[pod/backend-6fd677f9cf-w9lkt/backend]         t1_0.type,
+[pod/backend-6fd677f9cf-w9lkt/backend]         a1_0.updated_at
+[pod/backend-6fd677f9cf-w9lkt/backend]     from
+[pod/backend-6fd677f9cf-w9lkt/backend]         accounts a1_0
+[pod/backend-6fd677f9cf-w9lkt/backend]     left join
+[pod/backend-6fd677f9cf-w9lkt/backend]         transactions t1_0
+[pod/backend-6fd677f9cf-w9lkt/backend]             on a1_0.id=t1_0.account_id
+[pod/backend-6fd677f9cf-w9lkt/backend]     where
+[pod/backend-6fd677f9cf-w9lkt/backend]         a1_0.customer_id=?
+[pod/backend-6fd677f9cf-w9lkt/wait-for-postgres] postgres:5432 - no response
+[pod/backend-6fd677f9cf-w9lkt/wait-for-postgres] Waiting for PostgreSQL...
+[pod/backend-6fd677f9cf-w9lkt/wait-for-postgres] postgres:5432 - no response
+[pod/backend-6fd677f9cf-w9lkt/wait-for-postgres] Waiting for PostgreSQL...
+[pod/backend-6fd677f9cf-w9lkt/wait-for-postgres] postgres:5432 - no response
+[pod/backend-6fd677f9cf-w9lkt/wait-for-postgres] Waiting for PostgreSQL...
+[pod/backend-6fd677f9cf-w9lkt/wait-for-postgres] postgres:5432 - accepting connections

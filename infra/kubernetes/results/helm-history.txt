@@ -1,0 +1,11 @@
+﻿REVISION	UPDATED                 	STATUS    	CHART      	APP VERSION	DESCRIPTION
+2       	Tue Dec 15 20:42:31 2026	superseded	nbank-0.0.1	1.0.0      	Upgrade complete
+3       	Tue Dec 15 21:12:10 2026	superseded	nbank-0.0.1	1.0.0      	Upgrade complete
+4       	Tue Dec 15 21:45:10 2026	superseded	nbank-0.0.1	1.0.0      	Upgrade complete
+5       	Tue Dec 15 21:57:03 2026	failed    	nbank-0.0.1	1.0.0      	Upgrade "nbank" failed: Deployment.apps "selenoid" is invalid: spec.strategy.rollingUpdate: Forbidden: may not be specified when strategy `type` is 'Recreate'
+6       	Tue Dec 15 21:58:27 2026	superseded	nbank-0.0.1	1.0.0      	Upgrade complete
+7       	Tue Dec 15 22:17:28 2026	superseded	nbank-0.0.1	1.0.0      	Upgrade complete
+8       	Tue Dec 15 22:22:25 2026	superseded	nbank-0.0.1	1.0.0      	Upgrade complete
+9       	Tue Dec 15 22:30:51 2026	superseded	nbank-0.0.1	1.0.0      	Upgrade complete
+10      	Tue Dec 15 22:37:04 2026	superseded	nbank-0.0.1	1.0.0      	Upgrade complete
+11      	Tue Dec 15 22:47:03 2026	deployed  	nbank-0.0.1	1.0.0      	Upgrade complete

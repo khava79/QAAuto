@@ -1,0 +1,34 @@
+imagePullPolicy: IfNotPresent
+replicaCount: 1
+
+backend:
+  image: nobugsme/nbank:with_database_with_fix_with_swagger
+  port: 4111
+
+postgres:
+  image: postgres:15
+  host: postgres
+  port: 5432
+  database: nbank
+  username: postgres
+  password: postgres
+  storage: 1Gi
+
+frontend:
+  image: nobugsme/nbank-ui:preprod_version
+  port: 80
+
+nginx:
+  image: nginx:latest
+  port: 80
+
+selenoid:
+  image: aerokube/selenoid:latest
+  port: 4444
+  dockerApiVersion: "1.40"
+  containerNetwork: bridge
+  limit: 3
+
+selenoidUi:
+  image: aerokube/selenoid-ui:latest
+  port: 8080

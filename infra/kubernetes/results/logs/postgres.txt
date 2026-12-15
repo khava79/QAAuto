@@ -1,0 +1,74 @@
+﻿[pod/postgres-7b47cd5d75-zh66k/postgres] The files belonging to this database system will be owned by user "postgres".
+[pod/postgres-7b47cd5d75-zh66k/postgres] This user must also own the server process.
+[pod/postgres-7b47cd5d75-zh66k/postgres]
+[pod/postgres-7b47cd5d75-zh66k/postgres] The database cluster will be initialized with locale "en_US.utf8".
+[pod/postgres-7b47cd5d75-zh66k/postgres] The default database encoding has accordingly been set to "UTF8".
+[pod/postgres-7b47cd5d75-zh66k/postgres] The default text search configuration will be set to "english".
+[pod/postgres-7b47cd5d75-zh66k/postgres]
+[pod/postgres-7b47cd5d75-zh66k/postgres] Data page checksums are disabled.
+[pod/postgres-7b47cd5d75-zh66k/postgres]
+[pod/postgres-7b47cd5d75-zh66k/postgres] fixing permissions on existing directory /var/lib/postgresql/data ... ok
+[pod/postgres-7b47cd5d75-zh66k/postgres] creating subdirectories ... ok
+[pod/postgres-7b47cd5d75-zh66k/postgres] selecting dynamic shared memory implementation ... posix
+[pod/postgres-7b47cd5d75-zh66k/postgres] selecting default max_connections ... 100
+[pod/postgres-7b47cd5d75-zh66k/postgres] selecting default shared_buffers ... 128MB
+[pod/postgres-7b47cd5d75-zh66k/postgres] selecting default time zone ... Etc/UTC
+[pod/postgres-7b47cd5d75-zh66k/postgres] creating configuration files ... ok
+[pod/postgres-7b47cd5d75-zh66k/postgres] running bootstrap script ... ok
+[pod/postgres-7b47cd5d75-zh66k/postgres] performing post-bootstrap initialization ... ok
+[pod/postgres-7b47cd5d75-zh66k/postgres] initdb: warning: enabling "trust" authentication for local connections
+[pod/postgres-7b47cd5d75-zh66k/postgres] initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+[pod/postgres-7b47cd5d75-zh66k/postgres] syncing data to disk ... ok
+[pod/postgres-7b47cd5d75-zh66k/postgres]
+[pod/postgres-7b47cd5d75-zh66k/postgres]
+[pod/postgres-7b47cd5d75-zh66k/postgres] Success. You can now start the database server using:
+[pod/postgres-7b47cd5d75-zh66k/postgres]
+[pod/postgres-7b47cd5d75-zh66k/postgres]     pg_ctl -D /var/lib/postgresql/data -l logfile start
+[pod/postgres-7b47cd5d75-zh66k/postgres]
+[pod/postgres-7b47cd5d75-zh66k/postgres] waiting for server to start....2026-12-15 15:47:00.927 UTC [50] LOG:  starting PostgreSQL 15.20 (Debian 15.20-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 15:47:00.931 UTC [50] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 15:47:00.945 UTC [53] LOG:  database system was shut down at 2026-12-15 15:47:00 UTC
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 15:47:00.956 UTC [50] LOG:  database system is ready to accept connections
+[pod/postgres-7b47cd5d75-zh66k/postgres]  done
+[pod/postgres-7b47cd5d75-zh66k/postgres] server started
+[pod/postgres-7b47cd5d75-zh66k/postgres] CREATE DATABASE
+[pod/postgres-7b47cd5d75-zh66k/postgres]
+[pod/postgres-7b47cd5d75-zh66k/postgres]
+[pod/postgres-7b47cd5d75-zh66k/postgres] /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+[pod/postgres-7b47cd5d75-zh66k/postgres]
+[pod/postgres-7b47cd5d75-zh66k/postgres] waiting for server to shut down...2026-12-15 15:47:01.136 UTC [50] LOG:  received fast shutdown request
+[pod/postgres-7b47cd5d75-zh66k/postgres] .2026-12-15 15:47:01.141 UTC [50] LOG:  aborting any active transactions
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 15:47:01.143 UTC [50] LOG:  background worker "logical replication launcher" (PID 56) exited with exit code 1
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 15:47:01.145 UTC [51] LOG:  shutting down
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 15:47:01.147 UTC [51] LOG:  checkpoint starting: shutdown immediate
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 15:47:01.229 UTC [51] LOG:  checkpoint complete: wrote 931 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.025 s, sync=0.052 s, total=0.085 s; sync files=301, longest=0.003 s, average=0.001 s; distance=4310 kB, estimate=4310 kB
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 15:47:01.238 UTC [50] LOG:  database system is shut down
+[pod/postgres-7b47cd5d75-zh66k/postgres]  done
+[pod/postgres-7b47cd5d75-zh66k/postgres] server stopped
+[pod/postgres-7b47cd5d75-zh66k/postgres]
+[pod/postgres-7b47cd5d75-zh66k/postgres] PostgreSQL init process complete; ready for start up.
+[pod/postgres-7b47cd5d75-zh66k/postgres]
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 15:47:01.366 UTC [1] LOG:  starting PostgreSQL 15.20 (Debian 15.20-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 15:47:01.366 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 15:47:01.366 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 15:47:01.373 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 15:47:01.383 UTC [66] LOG:  database system was shut down at 2026-12-15 15:47:01 UTC
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 15:47:01.390 UTC [1] LOG:  database system is ready to accept connections
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 15:52:01.481 UTC [64] LOG:  checkpoint starting: time
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 15:52:16.782 UTC [64] LOG:  checkpoint complete: wrote 155 buffers (0.9%); 0 WAL file(s) added, 0 removed, 0 recycled; write=15.267 s, sync=0.024 s, total=15.302 s; sync files=79, longest=0.004 s, average=0.001 s; distance=584 kB, estimate=584 kB
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 15:57:01.861 UTC [64] LOG:  checkpoint starting: time
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 15:57:02.388 UTC [64] LOG:  checkpoint complete: wrote 6 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.506 s, sync=0.006 s, total=0.527 s; sync files=6, longest=0.003 s, average=0.001 s; distance=2 kB, estimate=526 kB
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 16:02:01.476 UTC [64] LOG:  checkpoint starting: time
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 16:02:04.627 UTC [64] LOG:  checkpoint complete: wrote 32 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=3.120 s, sync=0.010 s, total=3.151 s; sync files=24, longest=0.003 s, average=0.001 s; distance=84 kB, estimate=482 kB
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 18:57:04.979 UTC [64] LOG:  checkpoint starting: time
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 18:57:06.547 UTC [64] LOG:  checkpoint complete: wrote 16 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.540 s, sync=0.010 s, total=1.571 s; sync files=14, longest=0.004 s, average=0.001 s; distance=20 kB, estimate=436 kB
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 19:02:04.625 UTC [64] LOG:  checkpoint starting: time
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 19:02:06.266 UTC [64] LOG:  checkpoint complete: wrote 17 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.612 s, sync=0.015 s, total=1.641 s; sync files=17, longest=0.004 s, average=0.001 s; distance=38 kB, estimate=396 kB
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 19:07:04.368 UTC [64] LOG:  checkpoint starting: time
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 19:07:07.021 UTC [64] LOG:  checkpoint complete: wrote 27 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.631 s, sync=0.013 s, total=2.655 s; sync files=21, longest=0.005 s, average=0.001 s; distance=109 kB, estimate=367 kB
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 19:42:04.662 UTC [64] LOG:  checkpoint starting: time
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 19:42:07.941 UTC [64] LOG:  checkpoint complete: wrote 33 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=3.250 s, sync=0.009 s, total=3.280 s; sync files=25, longest=0.003 s, average=0.001 s; distance=160 kB, estimate=347 kB
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 19:52:05.157 UTC [64] LOG:  checkpoint starting: time
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 19:52:08.124 UTC [64] LOG:  checkpoint complete: wrote 30 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.941 s, sync=0.008 s, total=2.969 s; sync files=22, longest=0.004 s, average=0.001 s; distance=141 kB, estimate=326 kB
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 19:57:05.224 UTC [64] LOG:  checkpoint starting: time
+[pod/postgres-7b47cd5d75-zh66k/postgres] 2026-12-15 19:57:09.768 UTC [64] LOG:  checkpoint complete: wrote 46 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=4.520 s, sync=0.013 s, total=4.544 s; sync files=26, longest=0.005 s, average=0.001 s; distance=213 kB, estimate=315 kB

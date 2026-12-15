@@ -1,0 +1,9 @@
+﻿NAME                     DESIRED   CURRENT   READY   AGE     CONTAINERS    IMAGES                                               SELECTOR
+backend-6fd677f9cf       1         1         1       4h50m   backend       nobugsme/nbank:with_database_with_fix_with_swagger   app=backend,pod-template-hash=6fd677f9cf
+frontend-556f8787dd      3         3         3       174m    frontend      nobugsme/nbank-ui:preprod_version                    app=frontend,pod-template-hash=556f8787dd
+nginx-68669fb577         1         1         1       144m    nginx         nginx:latest                                         app=nginx,pod-template-hash=68669fb577
+postgres-7b47cd5d75      1         1         1       4h50m   postgres      postgres:15                                          app=postgres,pod-template-hash=7b47cd5d75
+selenoid-5b87bc78f8      0         0         0       98m     selenoid      aerokube/selenoid:latest                             app=selenoid,pod-template-hash=5b87bc78f8
+selenoid-5c56494d66      0         0         0       111m    selenoid      aerokube/selenoid:latest                             app=selenoid,pod-template-hash=5c56494d66
+selenoid-5c6bdfd5f4      1         1         1       49m     selenoid      aerokube/selenoid:latest                             app=selenoid,pod-template-hash=5c6bdfd5f4
+selenoid-ui-6dfc67f8f9   1         1         1       74m     selenoid-ui   aerokube/selenoid-ui:latest                          app=selenoid-ui,pod-template-hash=6dfc67f8f9
