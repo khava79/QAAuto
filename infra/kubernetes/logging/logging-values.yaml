@@ -1,0 +1,60 @@
+eck-elasticsearch:
+  enabled: true
+  fullnameOverride: elasticsearch
+
+  nodeSets:
+    - name: default
+      count: 1
+
+      config:
+        node.store.allow_mmap: false
+
+      podTemplate:
+        spec:
+          containers:
+            - name: elasticsearch
+              resources:
+                requests:
+                  memory: 1Gi
+                  cpu: 250m
+                limits:
+                  memory: 2Gi
+                  cpu: 1500m
+              env:
+                - name: ES_JAVA_OPTS
+                  value: "-Xms1g -Xmx1g"
+
+      volumeClaimTemplates:
+        - metadata:
+            name: elasticsearch-data
+          spec:
+            accessModes:
+              - ReadWriteOnce
+            storageClassName: standard
+            resources:
+              requests:
+                storage: 5Gi
+
+eck-kibana:
+  enabled: true
+  fullnameOverride: kibana
+
+  count: 1
+
+  elasticsearchRef:
+    name: elasticsearch
+
+  podTemplate:
+    spec:
+      containers:
+        - name: kibana
+          resources:
+            requests:
+              memory: 512Mi
+              cpu: 200m
+            limits:
+              memory: 1536Mi
+              cpu: 1000m
+          env:
+            - name: NODE_OPTIONS
+              value: "--max-old-space-size=1024"
