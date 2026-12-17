@@ -1,0 +1,1083 @@
+{
+  "uid": "nbank-business",
+  "title": "NBank — Business Metrics",
+  "schemaVersion": 39,
+  "version": 1,
+  "timezone": "Europe/Moscow",
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "refresh": "30s",
+  "tags": [
+    "NBank"
+  ],
+  "panels": [
+    {
+      "title": "Начато переводов",
+      "type": "stat",
+      "id": 1,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 4
+      },
+      "description": "Прирост счётчика за выбранный период, округлённый до целого. Просмотры считаются по событиям.",
+      "datasource": null,
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(transfer_started_total{job=\"backend\",namespace=\"default\"}[$__range]))",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Начато переводов"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      }
+    },
+    {
+      "title": "Успешные переводы",
+      "type": "stat",
+      "id": 2,
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 8,
+        "h": 4
+      },
+      "description": "Прирост счётчика за выбранный период, округлённый до целого. Просмотры считаются по событиям.",
+      "datasource": null,
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(transfer_success_total{job=\"backend\",namespace=\"default\"}[$__range]))",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Успешные переводы"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      }
+    },
+    {
+      "title": "Неуспешные переводы",
+      "type": "stat",
+      "id": 3,
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 4
+      },
+      "description": "Прирост счётчика за выбранный период, округлённый до целого. Просмотры считаются по событиям.",
+      "datasource": null,
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(transfer_failed_total{job=\"backend\",namespace=\"default\"}[$__range]))",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Неуспешные переводы"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "red"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      }
+    },
+    {
+      "title": "Новые пользователи",
+      "type": "stat",
+      "id": 4,
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 8,
+        "h": 4
+      },
+      "description": "Прирост счётчика за выбранный период, округлённый до целого. Просмотры считаются по событиям.",
+      "datasource": null,
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(user_created_total{job=\"backend\",namespace=\"default\"}[$__range]))",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Новые пользователи"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "purple"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "purple",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      }
+    },
+    {
+      "title": "Входы",
+      "type": "stat",
+      "id": 5,
+      "gridPos": {
+        "x": 8,
+        "y": 12,
+        "w": 8,
+        "h": 4
+      },
+      "description": "Прирост счётчика за выбранный период, округлённый до целого. Просмотры считаются по событиям.",
+      "datasource": null,
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(user_login_total{job=\"backend\",namespace=\"default\"}[$__range]))",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Входы"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      }
+    },
+    {
+      "title": "Открыто счетов",
+      "type": "stat",
+      "id": 6,
+      "gridPos": {
+        "x": 16,
+        "y": 12,
+        "w": 8,
+        "h": 4
+      },
+      "description": "Прирост счётчика за выбранный период, округлённый до целого. Просмотры считаются по событиям.",
+      "datasource": null,
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(account_created_total{job=\"backend\",namespace=\"default\"}[$__range]))",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Открыто счетов"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "orange",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      }
+    },
+    {
+      "title": "Запросы профиля",
+      "type": "stat",
+      "id": 7,
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 8,
+        "h": 4
+      },
+      "description": "Прирост счётчика за выбранный период, округлённый до целого. Просмотры считаются по событиям.",
+      "datasource": null,
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(customer_profile_fetched_total{job=\"backend\",namespace=\"default\"}[$__range]))",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Запросы профиля"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      }
+    },
+    {
+      "title": "Обновления профиля",
+      "type": "stat",
+      "id": 8,
+      "gridPos": {
+        "x": 8,
+        "y": 16,
+        "w": 8,
+        "h": 4
+      },
+      "description": "Прирост счётчика за выбранный период, округлённый до целого. Просмотры считаются по событиям.",
+      "datasource": null,
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(customer_profile_updated_total{job=\"backend\",namespace=\"default\"}[$__range]))",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Обновления профиля"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "purple"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "purple",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      }
+    },
+    {
+      "title": "Просмотры списка пользователей",
+      "type": "stat",
+      "id": 9,
+      "gridPos": {
+        "x": 16,
+        "y": 16,
+        "w": 8,
+        "h": 4
+      },
+      "description": "Прирост счётчика за выбранный период, округлённый до целого. Просмотры считаются по событиям.",
+      "datasource": null,
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(admin_user_listed_total{job=\"backend\",namespace=\"default\"}[$__range]))",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Просмотры списка пользователей"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "yellow"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "yellow",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      }
+    },
+    {
+      "title": "Удалено администратором",
+      "type": "stat",
+      "id": 10,
+      "gridPos": {
+        "x": 0,
+        "y": 20,
+        "w": 8,
+        "h": 4
+      },
+      "description": "Прирост счётчика за выбранный период, округлённый до целого. Просмотры считаются по событиям.",
+      "datasource": null,
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(admin_user_deleted_total{job=\"backend\",namespace=\"default\"}[$__range]))",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Удалено администратором"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "orange",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      }
+    },
+    {
+      "title": "Просмотры списка транзакций",
+      "type": "stat",
+      "id": 11,
+      "gridPos": {
+        "x": 8,
+        "y": 20,
+        "w": 8,
+        "h": 4
+      },
+      "description": "Прирост счётчика за выбранный период, округлённый до целого. Просмотры считаются по событиям.",
+      "datasource": null,
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(account_transactions_viewed_total{job=\"backend\",namespace=\"default\"}[$__range]))",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Просмотры списка транзакций"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      }
+    },
+    {
+      "title": "Запросы счетов клиента",
+      "type": "stat",
+      "id": 12,
+      "gridPos": {
+        "x": 16,
+        "y": 20,
+        "w": 8,
+        "h": 4
+      },
+      "description": "Прирост счётчика за выбранный период, округлённый до целого. Просмотры считаются по событиям.",
+      "datasource": null,
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(customer_accounts_fetched_total{job=\"backend\",namespace=\"default\"}[$__range]))",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Запросы счетов клиента"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      }
+    },
+    {
+      "title": "Доля успешных",
+      "type": "gauge",
+      "id": 13,
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 6,
+        "h": 8
+      },
+      "description": "Доля среди завершённых переводов за выбранный период. Без завершённых переводов доля не определена.",
+      "datasource": null,
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100 * sum(increase(transfer_success_total{job=\"backend\",namespace=\"default\"}[$__range])) / ((sum(increase(transfer_success_total{job=\"backend\",namespace=\"default\"}[$__range])) + sum(increase(transfer_failed_total{job=\"backend\",namespace=\"default\"}[$__range]))) > 0)",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Успешные переводы"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "max": 100,
+          "unit": "percent",
+          "decimals": 2,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      }
+    },
+    {
+      "title": "Доля неуспешных",
+      "type": "gauge",
+      "id": 14,
+      "gridPos": {
+        "x": 18,
+        "y": 4,
+        "w": 6,
+        "h": 8
+      },
+      "description": "Доля среди завершённых переводов за выбранный период. Без завершённых переводов доля не определена.",
+      "datasource": null,
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100 * sum(increase(transfer_failed_total{job=\"backend\",namespace=\"default\"}[$__range])) / ((sum(increase(transfer_success_total{job=\"backend\",namespace=\"default\"}[$__range])) + sum(increase(transfer_failed_total{job=\"backend\",namespace=\"default\"}[$__range]))) > 0)",
+          "instant": true,
+          "range": false,
+          "legendFormat": "Неуспешные переводы"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "max": 100,
+          "unit": "percent",
+          "decimals": 2,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "red"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      }
+    },
+    {
+      "title": "Переводы за 5 минут",
+      "type": "timeseries",
+      "id": 15,
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Оценка числа событий за предыдущие 5 минут в каждой точке.",
+      "datasource": null,
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(transfer_success_total{job=\"backend\",namespace=\"default\"}[5m]))",
+          "instant": false,
+          "range": true,
+          "legendFormat": "Успешные переводы"
+        },
+        {
+          "refId": "B",
+          "expr": "sum(increase(transfer_failed_total{job=\"backend\",namespace=\"default\"}[5m]))",
+          "instant": false,
+          "range": true,
+          "legendFormat": "Неуспешные переводы"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "spanNulls": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Успешные переводы"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Неуспешные переводы"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "title": "Регистрации и входы за 5 минут",
+      "type": "timeseries",
+      "id": 16,
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Оценка числа событий за предыдущие 5 минут в каждой точке.",
+      "datasource": null,
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(user_created_total{job=\"backend\",namespace=\"default\"}[5m]))",
+          "instant": false,
+          "range": true,
+          "legendFormat": "Новые пользователи"
+        },
+        {
+          "refId": "B",
+          "expr": "sum(increase(user_login_total{job=\"backend\",namespace=\"default\"}[5m]))",
+          "instant": false,
+          "range": true,
+          "legendFormat": "Входы"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "purple"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "purple",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "spanNulls": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Новые пользователи"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "purple"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Входы"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "title": "Ошибки переводов за 5 минут",
+      "type": "timeseries",
+      "id": 17,
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Оценка числа событий за предыдущие 5 минут в каждой точке.",
+      "datasource": null,
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(transfer_failed_total{job=\"backend\",namespace=\"default\"}[5m]))",
+          "instant": false,
+          "range": true,
+          "legendFormat": "Неуспешные переводы"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "red"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              }
+            ]
+          },
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "spanNulls": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Неуспешные переводы"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    }
+  ]
+}
